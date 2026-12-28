@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.hanyi33h.com/sitemap.xml
