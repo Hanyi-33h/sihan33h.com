@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#356662">
 <link rel="icon" href="data:,">
 <title>孙思晗 SUN SIHAN · 服装设计师 — 北京 / 上海 / 杭州 / 深圳</title>
 <meta name="description" content="孙思晗（Sun Sihan），服装设计师，北京服装学院服装设计与工程本科（主修针织），现任迪尚集团高级时装第一中心服装设计师，独立负责 55+ 个项目，服务 23区、Country Road、Spyder、Hazzys、LILY、雅莹等 12 个品牌客户，款式采纳率约三分之二，擅长 AI + CLO3D 数字化设计。求职意向：北京、上海、杭州、深圳服装设计师。">
@@ -285,8 +286,10 @@ section.block{padding:clamp(72px,10vw,130px) clamp(20px,5vw,72px);max-width:1440
 
 .brands{margin-top:44px;font-size:clamp(15px,2vw,21px);font-weight:500;line-height:2.1;letter-spacing:.04em;color:var(--body)}
 .brands .lab{font-size:11px;letter-spacing:.34em;color:var(--red);display:block;margin-bottom:6px}
-.brands span{white-space:nowrap}
-.brands i{color:var(--red);font-style:normal;margin:0 .45em}
+.brands span{white-space:nowrap;display:inline-block;max-width:100%}
+/* margin trimmed to offset the real spaces around each slash in the
+   markup, keeping the desktop spacing as before */
+.brands i{color:var(--red);font-style:normal;margin:0 .18em}
 
 .timeline{border-top:2px solid var(--ink)}
 .job{display:grid;grid-template-columns:190px 1fr;gap:clamp(18px,4vw,64px);padding:clamp(30px,4vw,48px) 0;border-bottom:1px solid var(--line)}
@@ -604,6 +607,27 @@ html[lang="en"] .sec-head .en,html[lang="en"] .fly-chapter .en{display:none}
   .contact-rows .v{font-size:16px}
   .fly-station h3{font-size:28px}
 }
+
+/* ============ NO HORIZONTAL OVERFLOW / NO SIDE BAND ============
+   Guards so no element can widen the page past the viewport at any
+   width or zoom level (a wider page lets phones pinch-zoom out and
+   reveals a blank band beside the content). overflow-x:clip (unlike
+   hidden) creates no scroll container, so the sticky stage and
+   fly-through keep working; hidden is only the old-browser fallback.
+   The html background matches the body gradient so any overscroll or
+   zoom-out area blends in instead of showing a contrasting strip. */
+html{background:#274f4c;overflow-x:hidden}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+img,video,canvas{max-width:100%}
+.floats{overflow:hidden}
+.brands{max-width:100%}
+.stat,.skill,.job>*,.gal-grid figure,.vid-grid figure{min-width:0}
+.contact-rows .v{min-width:0}
+.lang-switch{max-width:calc(100% - 20px)}
+@media(max-width:760px){
+  .hero .meta span{white-space:normal;text-align:center;max-width:100%}
+  .lightbox img{max-width:100%}
+}
 </style>
 <noscript><style>.blur-up{opacity:1!important;filter:none!important}.stage-bg::before{display:none}</style></noscript>
 </head>
@@ -704,7 +728,10 @@ html[lang="en"] .sec-head .en,html[lang="en"] .fly-chapter .en{display:none}
   </div>
   <div class="brands">
     <span class="lab" data-i18n="brands_lab">品牌客户 · BRAND CLIENTS</span>
-    <span data-i18n="brand_23ku">23区（日本 ONWARD）</span><i>/</i><span data-i18n="brand_countryroad">Country Road</span><i>/</i><span data-i18n="brand_spyder">Spyder</span><i>/</i><span data-i18n="brand_hazzys">Hazzys</span><i>/</i><span data-i18n="brand_lily">LILY</span><i>/</i><span data-i18n="brand_yaying">雅莹</span><i>/</i><span data-i18n="brand_langzi">朗姿</span><i>/</i><span data-i18n="brand_anthropologie">Anthropologie</span><i>/</i><span data-i18n="brand_brooks">Brooks Brothers</span><i>/</i><span data-i18n="brand_pinko">PINKO</span><i>/</i><span data-i18n="brand_yingjia">赢家</span><i>/</i><span data-i18n="brand_basque">BASQUE</span>
+    <!-- Real spaces around each slash: without them Safari finds no
+         line-break opportunity between the nowrap brand spans and the
+         whole line overflows the screen (Chrome breaks after "/"). -->
+    <span data-i18n="brand_23ku">23区（日本 ONWARD）</span> <i>/</i> <span data-i18n="brand_countryroad">Country Road</span> <i>/</i> <span data-i18n="brand_spyder">Spyder</span> <i>/</i> <span data-i18n="brand_hazzys">Hazzys</span> <i>/</i> <span data-i18n="brand_lily">LILY</span> <i>/</i> <span data-i18n="brand_yaying">雅莹</span> <i>/</i> <span data-i18n="brand_langzi">朗姿</span> <i>/</i> <span data-i18n="brand_anthropologie">Anthropologie</span> <i>/</i> <span data-i18n="brand_brooks">Brooks Brothers</span> <i>/</i> <span data-i18n="brand_pinko">PINKO</span> <i>/</i> <span data-i18n="brand_yingjia">赢家</span> <i>/</i> <span data-i18n="brand_basque">BASQUE</span>
   </div>
 </section>
 
@@ -1073,7 +1100,7 @@ function buildGallery(p,pi){
     return '<figure><button type="button" data-lb="'+(idx-1)+'" aria-label="'+T('enlarge','放大查看')+(document.documentElement.lang==='en'?': ':'：')+cap+'"'+
       ' style="background-image:url('+imgBlur(src)+');background-size:cover;background-position:center">'+
       '<picture><source type="image/webp" srcset="'+imgThumb(src)+' 640w, '+imgWebp(src)+' 1200w" sizes="(max-width:640px) 46vw, 280px">'+
-      '<img class="blur-up" src="'+imgThumb(src)+'" alt="'+pTitle+' '+cap+'" loading="lazy" decoding="async"></picture>'+
+      '<img class="blur-up" src="'+(__IMG[src]||src)+'" alt="'+pTitle+' '+cap+'" loading="lazy" decoding="async"></picture>'+
       '<span class="media-fallback" data-i18n="img_failed">'+T('img_failed','图片加载失败')+'</span></button>'+
       '<figcaption>'+pad(idx)+' · '+cap+'</figcaption></figure>';
   }
@@ -1198,7 +1225,7 @@ function showLb(){
   lbImg.classList.remove('is-loaded');
   lbImg.style.backgroundImage='url('+it.blur+')';
   lbSrc.srcset=it.webp;
-  lbImg.src=it.src;lbImg.alt=it.cap;
+  lbImg.src=__IMG[it.src]||it.src;lbImg.alt=it.cap;
   lbCap.textContent=it.cap+'　'+(lbIndex+1)+' / '+lbItems.length;
   setTimeout(function(){if(lbImg.complete&&lbImg.naturalWidth)lbImg.classList.add('is-loaded');},60);
   /* warm the valid neighbours so prev/next steps land sharp */
