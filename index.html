@@ -147,7 +147,7 @@ a{color:inherit}
 }
 @media(prefers-reduced-motion:reduce){.float img,.sparkles i{animation:none}}
 .topbar{position:absolute;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:24px;
-  padding:20px clamp(20px,4vw,56px);font-size:12px;letter-spacing:.22em;font-weight:500}
+  padding:20px clamp(20px,4vw,56px);font-size:11.5px;letter-spacing:.22em;font-weight:500}
 .topbar .brandmark{flex:0 1 auto;white-space:nowrap}
 .topbar{color:var(--plum);text-shadow:0 1px 12px rgba(237,236,219,.9)}
 .topbar .dot{color:var(--red)}
@@ -192,7 +192,7 @@ a{color:inherit}
 
 .ring-caption{position:absolute;z-index:5;left:50%;top:11%;transform:translate(-50%,0);text-align:center;pointer-events:none;opacity:0;width:min(520px,86vw)}
 @media(max-width:760px){.ring-caption{top:8%}}
-.ring-caption .big{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.6vw,54px);line-height:1.25;color:var(--ink);
+.ring-caption .big{font-family:var(--serif);font-weight:500;font-size:clamp(25px,3.7vw,43px);line-height:1.25;color:var(--ink);
   text-shadow:0 2px 0 rgba(224,130,188,.5),0 8px 30px rgba(79,218,220,.5),0 2px 18px rgba(255,255,255,.85)}
 .ring-caption .sub{margin-top:12px;font-size:12px;letter-spacing:.3em;font-weight:500;color:#d95f7e;
   text-shadow:0 1px 0 rgba(255,255,255,.85),0 0 16px rgba(237,236,219,.95)}
@@ -200,13 +200,13 @@ a{color:inherit}
 
 .grid-head{position:absolute;z-index:40;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);top:74px;
   display:flex;align-items:flex-end;justify-content:space-between;gap:20px;opacity:0;pointer-events:none}
-.grid-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.4vw,56px);line-height:1.1;color:var(--ink);
+.grid-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(25px,3.5vw,43px);line-height:1.1;color:var(--ink);
   text-shadow:0 2px 0 rgba(224,130,188,.5),0 8px 28px rgba(79,218,220,.45),0 2px 16px rgba(255,255,255,.8)}
 .grid-head h2 small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.34em;color:#d95f7e;margin-bottom:10px;
   text-shadow:0 1px 0 rgba(255,255,255,.85)}
 .grid-head p{font-size:13px;color:var(--plum);line-height:1.7;text-align:right;max-width:30ch;
   background:rgba(237,236,219,.55);backdrop-filter:blur(6px);border-radius:12px;padding:10px 14px}
-@media(max-width:760px){.grid-head{top:64px}.grid-head p{display:none}.grid-head h2{font-size:28px}}
+@media(max-width:760px){.grid-head{top:64px}.grid-head p{display:none}.grid-head h2{font-size:24px}}
 
 #works{position:absolute;left:0;top:calc(380vh - 100svh);width:1px;height:1px;pointer-events:none}
 .grid-slots{position:absolute;left:clamp(16px,4vw,56px);right:clamp(16px,4vw,56px);
@@ -262,24 +262,24 @@ a{color:inherit}
 @media(max-width:760px){.rail{display:none}}
 
 /* ============ BELOW ============ */
-section.block{padding:clamp(72px,10vw,130px) clamp(20px,5vw,72px);max-width:1440px;margin:0 auto}
-.sec-head{display:flex;align-items:baseline;gap:22px;margin-bottom:clamp(36px,5vw,64px);flex-wrap:wrap}
-.sec-head .no{font-weight:500;color:var(--red);font-size:14px;letter-spacing:.2em}
-.sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,62px);line-height:1.1;color:var(--ink);
+section.block{padding:clamp(50px,7vw,86px) clamp(20px,5vw,72px);max-width:1440px;margin:0 auto}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(26px,3.6vw,44px);flex-wrap:wrap}
+.sec-head .no{font-weight:500;color:var(--red);font-size:12px;letter-spacing:.2em}
+.sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(25px,3.5vw,42px);line-height:1.1;color:var(--ink);
   text-shadow:0 2px 0 rgba(224,130,188,.45),0 8px 30px rgba(79,218,220,.35)}
 .sec-head .en{font-size:11px;letter-spacing:.34em;font-weight:500;color:var(--muted)}
-.sec-head h2.ov-en{font-family:"Alika","Homura Mincho",serif;font-size:clamp(36px,5.4vw,66px);letter-spacing:.1em;line-height:1.05}
+.sec-head h2.ov-en{font-family:"Alika","Homura Mincho",serif;font-size:clamp(27px,3.8vw,45px);letter-spacing:.1em;line-height:1.05}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
-.stat{padding:34px 22px 30px;border-left:1px solid var(--line)}
+.stat{padding:24px 20px 22px;border-left:1px solid var(--line)}
 .stat:first-child{border-left:0;padding-left:0}
-.stat .n{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5.4vw,72px);line-height:1;color:var(--ink);
+.stat .n{font-family:var(--serif);font-weight:500;font-size:clamp(31px,4.1vw,52px);line-height:1;color:var(--ink);
   text-shadow:0 2px 0 rgba(224,130,188,.45)}
 .stat .n sup{font-size:.42em;color:var(--red)}
-.stat .l{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.7}
+.stat .l{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.6;letter-spacing:.06em}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat{padding:24px 14px}.stat:nth-child(3){border-left:0;padding-left:0}}
 
-.brands{margin-top:44px;font-size:clamp(15px,2vw,21px);font-weight:500;line-height:2.1;letter-spacing:.04em;color:var(--body)}
+.brands{margin-top:32px;font-size:clamp(13.5px,1.55vw,17px);font-weight:500;line-height:1.95;letter-spacing:.04em;color:var(--body)}
 .brands .lab{font-size:11px;letter-spacing:.34em;color:var(--red);display:block;margin-bottom:6px}
 .brands span{white-space:nowrap;display:inline-block;max-width:100%}
 /* margin trimmed to offset the real spaces around each slash in the
@@ -290,41 +290,36 @@ section.block{padding:clamp(72px,10vw,130px) clamp(20px,5vw,72px);max-width:1440
 .job{display:grid;grid-template-columns:190px 1fr;gap:clamp(18px,4vw,64px);padding:clamp(30px,4vw,48px) 0;border-bottom:1px solid var(--line)}
 .job .when{font-weight:500;font-size:14px;letter-spacing:.06em;color:var(--ink)}
 .job .when small{display:block;margin-top:8px;color:var(--red);font-size:11px;letter-spacing:.26em}
-.job h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,3vw,34px);line-height:1.3;color:var(--ink)}
+.job h3{font-family:var(--serif);font-weight:500;font-size:clamp(19px,2.4vw,27px);line-height:1.3;color:var(--ink)}
 .job h3 .role{color:var(--red)}
 .job .org-note{margin-top:10px;color:#f3d9d9;font-size:14px;line-height:1.8;max-width:72ch}
 .job ul{margin-top:16px;list-style:none}
-.job li{position:relative;padding-left:22px;margin-top:9px;font-size:15px;line-height:1.85;color:var(--body);max-width:78ch}
+.job li{position:relative;padding-left:22px;margin-top:8px;font-size:13.5px;line-height:1.75;color:var(--body);max-width:78ch}
 .job li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:2px;background:var(--red)}
 .job li b{color:var(--ink)}
 @media(max-width:760px){.job{grid-template-columns:1fr;gap:10px}}
 
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.skill{border:1px solid rgba(107,177,173,.65);border-radius:16px;padding:26px 22px;color:var(--body);
-  background:rgba(237,236,219,.10);backdrop-filter:blur(6px);transition:transform .3s,background .3s,color .3s}
-.skill:hover{background:var(--ink);color:var(--plum);transform:translateY(-4px)}
-.skill:hover .t{color:#d95f7e}
-.skill .t{font-size:11px;letter-spacing:.3em;font-weight:500;color:var(--red);margin-bottom:16px}
-.skill p{font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.75}
-@media(max-width:900px){.skills{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.skills{grid-template-columns:1fr}}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.skill-col .t{font-size:10.5px;letter-spacing:.28em;font-weight:500;color:var(--red);margin-bottom:10px}
+.skill-col p{font-size:13.5px;line-height:1.95;color:var(--body)}
+@media(max-width:900px){.skill-grid{grid-template-columns:1fr 1fr;gap:20px 26px}}
 
-.edu{display:flex;flex-wrap:wrap;gap:18px 56px;align-items:baseline;border-top:2px solid var(--ink);padding-top:36px}
-.edu .school{font-family:var(--serif);font-weight:500;font-size:clamp(26px,4vw,44px);color:var(--ink)}
-.edu p{color:#f3d9d9;font-size:15px;line-height:1.9;max-width:56ch}
+.edu{display:flex;flex-wrap:wrap;gap:8px 44px;align-items:baseline}
+.edu .school{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.04em;color:var(--ink)}
+.edu p{color:#f3d9d9;font-size:13.5px;line-height:1.85}
 
-footer{background:linear-gradient(180deg,#1e3d3b,#162e2c);color:var(--body);padding:clamp(80px,11vw,140px) clamp(20px,5vw,72px) calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer{background:linear-gradient(180deg,#1e3d3b,#162e2c);color:var(--body);padding:clamp(44px,6.5vw,76px) clamp(20px,5vw,72px) calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 footer .kick{font-size:11px;letter-spacing:.36em;font-weight:500;color:var(--red)}
 footer h2{font-family:var(--serif);font-weight:500;font-size:clamp(42px,8vw,104px);line-height:1.15;margin-top:20px;color:var(--ink);
   text-shadow:0 3px 0 rgba(224,130,188,.45),0 10px 36px rgba(79,218,220,.35)}
 footer h2 em{color:var(--red);font-style:normal}
-.contact-rows{margin-top:52px;border-top:1px solid rgba(224,130,188,.4)}
+.contact-rows{border-top:1px solid rgba(224,130,188,.4)}
 .contact-rows a,.contact-rows button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;
-  padding:24px 4px;border:0;border-bottom:1px solid rgba(224,130,188,.4);background:none;color:var(--body);text-decoration:none;text-align:left}
-.contact-rows .k{font-size:11px;letter-spacing:.3em;color:var(--red);font-weight:500;white-space:nowrap}
-.contact-rows .v{font-weight:500;font-size:clamp(19px,3.4vw,34px);letter-spacing:.02em;word-break:break-all;text-align:right}
+  padding:14px 2px;border:0;border-bottom:1px solid rgba(224,130,188,.4);background:none;color:var(--body);text-decoration:none;text-align:left}
+.contact-rows .k{font-size:10.5px;letter-spacing:.28em;color:var(--red);font-weight:500;white-space:nowrap}
+.contact-rows .v{font-weight:500;font-size:clamp(14px,1.8vw,18px);letter-spacing:.02em;word-break:break-all;text-align:right}
 .contact-rows a:hover .v,.contact-rows button:hover .v{color:var(--ink)}
-.foot-note{margin-top:44px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--red);letter-spacing:.12em}
+.foot-note{margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;font-size:10.5px;color:var(--red);letter-spacing:.18em}
 
 /* detail overlay */
 .overlay{position:fixed;inset:0;z-index:200;background:rgba(22,46,44,.62);backdrop-filter:blur(6px);
@@ -336,16 +331,16 @@ footer h2 em{color:var(--red);font-style:normal}
 @keyframes rise{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
 @media(min-width:761px){.overlay{align-items:center}.sheet{border-radius:22px}}
 .sheet .s-tag{font-size:11px;letter-spacing:.3em;font-weight:500;color:#d95f7e}
-.sheet h3{font-family:var(--serif);font-weight:500;font-size:clamp(28px,5vw,40px);line-height:1.3;margin-top:12px;color:var(--plum)}
+.sheet h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,3.8vw,31px);line-height:1.3;margin-top:12px;color:var(--plum)}
 .sheet .s-brand{margin-top:8px;font-weight:500;letter-spacing:.14em;color:#d95f7e;font-size:13px}
 .sheet .s-img{display:none;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-top:22px;background:#f0e6d2}
 .sheet .s-img.show{display:block}
-.sheet p{margin-top:20px;font-size:16px;line-height:1.95;color:#33524f}
+.sheet p{margin-top:16px;font-size:14px;line-height:1.8;color:#33524f}
 .sheet .close{margin-top:30px;background:var(--ink);color:var(--plum);border:0;border-radius:999px;padding:14px 30px;font-weight:500;letter-spacing:.14em;font-size:14px}
 .sheet .close:hover{background:var(--red);color:#fff}
 .sheet.wide{width:min(920px,100%)}
 .gal-head{display:flex;align-items:baseline;gap:14px;margin-top:34px;border-top:2px solid var(--ink);padding-top:22px;color:var(--plum)}
-.gal-head h4{font-family:var(--serif);font-weight:500;font-size:21px}
+.gal-head h4{font-family:var(--serif);font-weight:500;font-size:17px}
 .gal-head span{font-size:11px;letter-spacing:.26em;font-weight:500;color:#d95f7e}
 .gal-sub{margin-top:22px;font-size:12px;letter-spacing:.3em;font-weight:500;color:#d95f7e}
 .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
@@ -412,17 +407,17 @@ html[lang="en"] .topbar{letter-spacing:.13em}
 .fly-ui{position:absolute;inset:0;z-index:10;color:var(--fly-fg);pointer-events:none}
 .fly-chapter{position:absolute;top:26px;left:clamp(20px,5vw,72px);display:flex;align-items:baseline;gap:16px}
 .fly-chapter .no{font-weight:500;color:var(--red);font-size:14px;letter-spacing:.2em}
-.fly-chapter h2{font-family:var(--serif);font-weight:500;font-size:clamp(24px,3.2vw,40px);line-height:1.1}
+.fly-chapter h2{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.5vw,31px);line-height:1.1}
 .fly-chapter .en{font-size:11px;letter-spacing:.34em;font-weight:500;color:var(--fly-muted)}
 .fly-intro{position:absolute;left:clamp(20px,5vw,72px);bottom:15svh;max-width:min(620px,86vw);will-change:opacity,transform}
-.fly-intro .big{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7.5vw,96px);line-height:1.12}
+.fly-intro .big{font-family:var(--serif);font-weight:500;font-size:clamp(35px,5.8vw,74px);line-height:1.12}
 .fly-intro .big em{color:var(--red);font-style:normal}
-.fly-intro p{margin-top:18px;font-size:clamp(14px,1.4vw,17px);line-height:1.85;color:var(--fly-muted);max-width:46ch}
+.fly-intro p{margin-top:14px;font-size:clamp(13px,1.2vw,15px);line-height:1.75;color:var(--fly-muted);max-width:46ch}
 .fly-station{position:absolute;left:clamp(20px,5vw,72px);bottom:13svh;max-width:min(560px,84vw);opacity:0;visibility:hidden;will-change:opacity,transform}
-.fly-station .yr{font-weight:500;font-size:clamp(15px,1.6vw,19px);letter-spacing:.22em;color:var(--red)}
-.fly-station h3{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5vw,58px);line-height:1.18;margin-top:10px}
-.fly-station .role{margin-top:10px;font-weight:500;font-size:clamp(14px,1.5vw,17px);letter-spacing:.1em}
-.fly-station p{margin-top:14px;font-size:clamp(14px,1.35vw,16.5px);line-height:1.85;color:var(--fly-muted);max-width:48ch}
+.fly-station .yr{font-weight:500;font-size:clamp(13px,1.35vw,16px);letter-spacing:.22em;color:var(--red)}
+.fly-station h3{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.9vw,45px);line-height:1.18;margin-top:10px}
+.fly-station .role{margin-top:8px;font-weight:500;font-size:clamp(13px,1.3vw,15px);letter-spacing:.1em}
+.fly-station p{margin-top:11px;font-size:clamp(13px,1.15vw,14.5px);line-height:1.75;color:var(--fly-muted);max-width:48ch}
 .fly-dots{position:absolute;right:clamp(16px,2.6vw,38px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;pointer-events:auto}
 .fly-dots button{display:flex;align-items:center;gap:10px;justify-content:flex-end;border:0;background:none;color:var(--fly-muted);
   font-size:11px;font-weight:500;letter-spacing:.18em;padding:7px 2px;min-height:2rem}
@@ -544,7 +539,7 @@ html[lang="en"] .sec-head .en,html[lang="en"] .fly-chapter .en{display:none}
 /* ============ MOBILE POLISH (<=760px, PC untouched) ============ */
 @media(max-width:760px){
   img,video,canvas{max-width:100%}
-  section.block{padding:56px 18px}
+  section.block{padding:44px 18px}
   .sec-head{gap:10px 14px;margin-bottom:32px}
   .topbar{padding:14px 14px 0}
   .brandmark{font-size:11px;letter-spacing:.08em}
@@ -554,31 +549,29 @@ html[lang="en"] .sec-head .en,html[lang="en"] .fly-chapter .en{display:none}
   .hero .kicker{letter-spacing:.22em;line-height:1.7}
   .hero h1{font-size:min(18px,4.6vw)}
   .hero h1 .en{letter-spacing:.3em}
-  .grid-head h2{font-size:27px}
+  .grid-head h2{font-size:24px}
   .grid-head p{font-size:12.5px;line-height:1.65}
   .face.front .cap .brand{letter-spacing:.1em}
-  .stats .stat .n{font-size:38px}
-  .stat .l{font-size:12px}
-  .brands{font-size:15px;line-height:1.95}
-  .job li{font-size:14.5px}
+  .stats .stat .n{font-size:31px}
+  .stat .l{font-size:11.5px}
+  .brands{font-size:13.5px;line-height:1.9}
+  .job li{font-size:13.5px}
   .job .org-note{font-size:13.5px}
-  .skill{padding:22px 18px}
-  .skill p{font-size:17px}
   .fly-wrap{height:430vh}
   .fly-chapter{left:18px;top:60px;gap:10px}
-  .fly-chapter h2{font-size:25px}
+  .fly-chapter h2{font-size:21px}
   .fly-intro{left:18px;right:52px;bottom:16svh;max-width:none}
-  .fly-intro .big{font-size:42px}
-  .fly-intro p{font-size:14px}
+  .fly-intro .big{font-size:35px}
+  .fly-intro p{font-size:13px}
   .fly-station{left:18px;right:48px;bottom:15svh;max-width:none}
-  .fly-station h3{font-size:31px}
-  .fly-station p{font-size:14px;line-height:1.75}
+  .fly-station h3{font-size:26px}
+  .fly-station p{font-size:13px;line-height:1.7}
   .fly-dots{right:6px;gap:2px}
   .fly-dots button{padding:12px 8px;min-height:40px}
   .fly-dots button i{width:8px;height:8px}
   .fly-skip{right:16px;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:12px 16px;font-size:12.5px;min-height:44px}
   .sheet{width:100%;max-height:92svh;padding:26px 18px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .sheet p{font-size:15px;line-height:1.85}
+  .sheet p{font-size:14px;line-height:1.8}
   .sheet .close{width:100%;min-height:48px}
   .gal-head{flex-wrap:wrap;gap:6px 12px}
   .gal-head span{letter-spacing:.16em}
@@ -590,15 +583,15 @@ html[lang="en"] .sec-head .en,html[lang="en"] .fly-chapter .en{display:none}
   .lb-cap{padding:0 14px;line-height:1.6}
   footer .kick{line-height:1.9;letter-spacing:.24em}
   footer h2{font-size:39px}
-  .contact-rows a,.contact-rows button{min-height:58px;padding:18px 2px;gap:12px}
-  .contact-rows .v{font-size:18px}
+  .contact-rows a,.contact-rows button{min-height:50px;padding:13px 2px;gap:12px}
+  .contact-rows .v{font-size:15px}
   .foot-note{line-height:1.8}
 }
 @media(max-width:380px){
   .hero h1{font-size:min(18px,4.6vw)}
   .lang-switch button{padding:8px 5px}
-  .contact-rows .v{font-size:16px}
-  .fly-station h3{font-size:28px}
+  .contact-rows .v{font-size:14px}
+  .fly-station h3{font-size:24px}
 }
 
 /* ============ NO HORIZONTAL OVERFLOW / NO SIDE BAND ============
@@ -614,7 +607,7 @@ html{background:#274f4c;overflow-x:hidden}
 img,video,canvas{max-width:100%}
 .floats{overflow:hidden}
 .brands{max-width:100%}
-.stat,.skill,.job>*,.gal-grid figure,.vid-grid figure{min-width:0}
+.stat,.skill-col,.job>*,.gal-grid figure,.vid-grid figure{min-width:0}
 .contact-rows .v{min-width:0}
 .lang-switch{max-width:calc(100% - 20px)}
 @media(max-width:760px){
@@ -669,8 +662,8 @@ img,video,canvas{max-width:100%}
 .art-cloud-bar .now::after{content:"  ›";color:var(--red)}
 .art-tile:focus-visible{outline:none}
 .art-hint{margin-top:14px;font-size:12.5px;letter-spacing:.06em;color:var(--muted);line-height:1.7}
-.art-list-head{display:flex;align-items:baseline;gap:16px;margin:52px 0 20px;border-top:2px solid var(--ink);padding-top:26px}
-.art-list-head h3{font-family:var(--serif);font-weight:500;font-size:clamp(24px,3.4vw,38px);color:var(--ink)}
+.art-list-head{display:flex;align-items:baseline;gap:14px;margin:40px 0 16px;border-top:2px solid var(--ink);padding-top:20px}
+.art-list-head h3{font-family:var(--serif);font-weight:500;font-size:clamp(19px,2.5vw,29px);color:var(--ink)}
 .art-list-head span{font-size:11px;letter-spacing:.3em;font-weight:500;color:var(--red)}
 .art-list{columns:3;column-gap:16px}
 .art-card{display:block;width:100%;margin:0 0 16px;break-inside:avoid;padding:0;
@@ -691,17 +684,15 @@ img,video,canvas{max-width:100%}
   .art-card{margin-bottom:10px;border-radius:10px}
   .art-tag{display:none}
 }
-.commission{margin-top:64px;border-top:2px solid var(--ink);padding-top:34px}
-.commission h3{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.8vw,42px);color:var(--ink)}
-.commission p{margin-top:12px;font-size:14.5px;line-height:1.85;color:#f3d9d9;max-width:56ch}
-.commission-rows{margin-top:28px;border-top:1px solid rgba(224,130,188,.4)}
-.commission-rows a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 4px;
+.commission{margin-top:44px}
+.commission-rows{border-top:1px solid rgba(224,130,188,.4)}
+.commission-rows a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;
   border-bottom:1px solid rgba(224,130,188,.4);text-decoration:none;color:var(--body)}
-.commission-rows .k{font-size:11px;letter-spacing:.3em;color:var(--red);font-weight:500;white-space:nowrap}
-.commission-rows .v{font-weight:500;font-size:clamp(17px,2.8vw,28px);text-align:right;word-break:break-all}
+.commission-rows .k{font-size:10.5px;letter-spacing:.28em;color:var(--red);font-weight:500;white-space:nowrap}
+.commission-rows .v{font-weight:500;font-size:clamp(14px,1.8vw,18px);text-align:right;word-break:break-all}
 .commission-rows a:hover .v{color:var(--ink)}
-.hanyi-foot{margin-top:56px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:14px}
-.hanyi-sign{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.4vw,52px);color:var(--ink);
+.hanyi-foot{margin-top:40px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:14px}
+.hanyi-sign{font-family:var(--serif);font-weight:500;font-size:clamp(23px,3.3vw,39px);color:var(--ink);
   text-shadow:0 2px 0 rgba(224,130,188,.45),0 8px 28px rgba(79,218,220,.35);letter-spacing:.14em}
 .hanyi-back{font-size:13px;font-weight:500;letter-spacing:.1em;color:var(--muted);text-decoration:none;
   border:1px solid rgba(167,188,189,.5);border-radius:999px;padding:10px 20px;min-height:40px;display:inline-flex;align-items:center}
@@ -712,6 +703,31 @@ img,video,canvas{max-width:100%}
 .art-lb .lb-cap{bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(prefers-reduced-motion:reduce){.art-card{transition:none}.art-card:hover{transform:none}}
 
+
+/* ============ FOLDED INDEX ROWS (SKILLS / EDUCATION / COMMISSIONS / CONTACT)
+   Plain information, English only, folded shut: a quiet ledger row the
+   visitor clicks to open. Native <details>, so it works without JS;
+   the small script at the end only auto-opens a fold when a nav link
+   or URL hash points at it. */
+#skills,#education,#commission,#contact{scroll-margin-top:72px}
+.fold{border-top:1px solid rgba(224,130,188,.45)}
+.fold-stack .fold:last-child{border-bottom:1px solid rgba(224,130,188,.45)}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;
+  min-height:54px;padding:13px 2px;-webkit-tap-highlight-color:transparent}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:focus-visible{outline:2px solid var(--cupid);outline-offset:3px}
+.fold-no{font-size:11px;letter-spacing:.24em;font-weight:500;color:var(--red)}
+.fold-title{font-family:var(--serif);font-weight:500;font-size:15.5px;letter-spacing:.34em;color:var(--ink);margin:0;text-shadow:none;transition:color .25s}
+.commission.fold,footer .fold{border-bottom:1px solid rgba(224,130,188,.45)}
+html footer h2.fold-title,html[lang="en"] footer h2.fold-title{font-size:15.5px;margin:0}
+.commission .fold-panel,footer .fold-panel{padding-bottom:18px}
+.fold>summary:hover .fold-title{color:#fff}
+.fold-plus{margin-left:auto;font-size:17px;line-height:1;color:var(--red);transition:transform .3s ease}
+.fold[open]>summary .fold-plus{transform:rotate(45deg)}
+.fold-panel{padding:8px 2px 30px;animation:fold-in .35s ease}
+@keyframes fold-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fold-panel{animation:none}.fold-plus{transition:none}}
+@media(max-width:760px){.fold>summary{min-height:52px;gap:14px}.fold-title,html footer h2.fold-title,html[lang="en"] footer h2.fold-title{font-size:14.5px}.fold-title{letter-spacing:.28em}.fold-panel{padding-bottom:24px}}
 
 /* ============ DISC ARCHIVE (EXPERIENCE AS CD JEWEL CASES) ============
    Layered CSS-3D jewel cases in the spirit of discarchive.art:
@@ -784,7 +800,7 @@ img,video,canvas{max-width:100%}
 .cover .front .cover-meta{position:absolute;left:16px;right:16px;bottom:14px;color:#fff;
   text-shadow:0 1px 10px rgba(10,30,28,.75)}
 .cover .front .cover-meta .cat{font-size:10.5px;letter-spacing:.3em;color:var(--ink)}
-.cover .front .cover-meta .ttl{font-family:var(--serif);font-size:clamp(20px,2.2vw,27px);line-height:1.25;margin-top:4px}
+.cover .front .cover-meta .ttl{font-family:var(--serif);font-size:clamp(18px,1.9vw,23px);line-height:1.25;margin-top:4px}
 .cover .front .cover-meta .yrs{font-size:11.5px;letter-spacing:.18em;margin-top:5px;color:var(--lychee)}
 .cover .back{transform:rotateY(180deg);background:linear-gradient(160deg,#fbf8ec,#EDECDB 70%);color:#234a48;
   border:1px solid rgba(35,74,72,.3);padding:20px 20px 16px;display:flex;flex-direction:column}
@@ -820,11 +836,11 @@ img,video,canvas{max-width:100%}
   transition:opacity .5s ease .12s,max-height .65s cubic-bezier(.3,.9,.3,1),margin-top .65s ease}
 .disc-row.is-open .disc-detail .org-note{opacity:1;max-height:220px;margin-top:12px;pointer-events:auto}
 .disc-row.is-open .disc-detail ul{opacity:1;max-height:1400px;margin-top:18px;pointer-events:auto}
-.disc-detail h3{font-family:var(--serif);font-weight:500;font-size:clamp(24px,3vw,36px);line-height:1.3;color:var(--ink)}
+.disc-detail h3{font-family:var(--serif);font-weight:500;font-size:clamp(19px,2.3vw,27px);line-height:1.3;color:var(--ink)}
 .disc-detail h3 .role{color:var(--red)}
-.disc-detail .org-note{margin-top:12px;color:#f3d9d9;font-size:14.5px;line-height:1.85;max-width:72ch}
+.disc-detail .org-note{margin-top:10px;color:#f3d9d9;font-size:13px;line-height:1.75;max-width:72ch}
 .disc-detail ul{margin-top:18px;list-style:none}
-.disc-detail li{position:relative;padding-left:24px;margin-top:11px;font-size:15.5px;line-height:1.9;color:var(--body);max-width:78ch}
+.disc-detail li{position:relative;padding-left:22px;margin-top:9px;font-size:13.5px;line-height:1.78;color:var(--body);max-width:78ch}
 .disc-detail li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--red)}
 .disc-detail li b{color:var(--ink)}
 .disc-detail .track-no{font-size:11px;letter-spacing:.3em;color:var(--sky);margin-bottom:12px}
@@ -880,7 +896,7 @@ img,video,canvas{max-width:100%}
   .disc-side{position:static}
   .case-tilt{width:min(54vw,340px);margin-left:auto;margin-right:2vw}
   .disc-ctl{margin:26px 2vw 6px auto;width:min(54vw,340px)}
-  .disc-detail li{font-size:14.5px}
+  .disc-detail li{font-size:13.5px}
 }
 @media(prefers-reduced-motion:reduce){
   .disc-row.is-open .disc .label,.disc-row.is-open .disc .grooves,.disc-row.is-open .disc .sheen{animation:none}
@@ -985,13 +1001,13 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 <section class="block" id="overview">
   <div class="sec-head"><span class="no">01</span><h2 class="ov-en" data-i18n="overview_title">OVERVIEW</h2></div>
   <div class="stats">
-    <div class="stat"><div class="n">55<sup>+</sup></div><div class="l" data-i18n-html="stat1">独立负责的项目总数<br>一人全流程交付</div></div>
-    <div class="stat"><div class="n">12</div><div class="l" data-i18n-html="stat2">服务的品牌客户<br>国内外多品牌并行</div></div>
-    <div class="stat"><div class="n">2/3</div><div class="l" data-i18n-html="stat3">款式采纳率<br>开发即被选中投产</div></div>
-    <div class="stat"><div class="n">10<sup data-i18n="stat_years">年</sup></div><div class="l" data-i18n-html="stat4">绘图委托经验</div></div>
+    <div class="stat"><div class="n">55<sup>+</sup></div><div class="l" data-i18n-html="stat1">项目</div></div>
+    <div class="stat"><div class="n">12</div><div class="l" data-i18n-html="stat2">品牌客户</div></div>
+    <div class="stat"><div class="n">2/3</div><div class="l" data-i18n-html="stat3">款式采纳率</div></div>
+    <div class="stat"><div class="n">10<sup data-i18n="stat_years">年</sup></div><div class="l" data-i18n-html="stat4">绘图委托</div></div>
   </div>
   <div class="brands">
-    <span class="lab" data-i18n="brands_lab">品牌客户 · BRAND CLIENTS</span>
+    <span class="lab" data-i18n="brands_lab">BRAND CLIENTS</span>
     <!-- Real spaces around each slash: without them Safari finds no
          line-break opportunity between the nowrap brand spans and the
          whole line overflows the screen (Chrome breaks after "/"). -->
@@ -1196,18 +1212,27 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 </section>
 
 <section class="block" id="skills" style="padding-top:0">
-  <div class="sec-head"><span class="no">03</span><h2 data-i18n="skills_title">专业技能</h2><span class="en" data-i18n="skills_en">SKILLS</span></div>
-  <div class="skills">
-    <div class="skill"><div class="t" data-i18n="skill_cat1">DESIGN</div><p data-i18n-html="skill1">PS · AI<br>Procreate · SAI<br>CLO3D 三维服装</p></div>
-    <div class="skill"><div class="t" data-i18n="skill_cat2">AI WORKFLOW</div><p data-i18n-html="skill2">AI 秀场展示图<br>AI 走秀视频生成<br>AI 平台测试与 skill 维护</p></div>
-    <div class="skill"><div class="t" data-i18n="skill_cat3">MEDIA &amp; DATA</div><p data-i18n-html="skill3">剪映 · 超级编导<br>新媒体账号运营<br>数据分析</p></div>
-    <div class="skill"><div class="t" data-i18n="skill_cat4">CRAFT &amp; MORE</div><p data-i18n-html="skill4">手摇横机<br>Office 熟练<br>大学英语四级</p></div>
-  </div>
-  <div style="height:clamp(48px,7vw,84px)"></div>
-  <div class="sec-head"><span class="no">04</span><h2 data-i18n="edu_title">教育经历</h2><span class="en" data-i18n="edu_en">EDUCATION</span></div>
-  <div class="edu">
-    <div class="school" data-i18n="edu_school">北京服装学院</div>
-    <p data-i18n-html="edu_p">服装设计与工程 · 本科（2021.9 – 2025.7）<br>主修针织裁剪服装设计、针织服装结构设计；参与国际时装工作营、校内服饰风采大赛、服工吉祥物设计比赛；曾任班委。</p>
+  <div class="fold-stack">
+    <details class="fold" id="skillsFold">
+      <summary><span class="fold-no">03</span><h2 class="fold-title">SKILLS</h2><span class="fold-plus" aria-hidden="true">+</span></summary>
+      <div class="fold-panel">
+        <div class="skill-grid">
+          <div class="skill-col"><div class="t">DESIGN</div><p>Photoshop · Illustrator<br>Procreate · SAI<br>CLO3D</p></div>
+          <div class="skill-col"><div class="t">AI</div><p>Runway visuals<br>Catwalk video<br>Platform testing</p></div>
+          <div class="skill-col"><div class="t">MEDIA</div><p>CapCut<br>Social accounts<br>Data analysis</p></div>
+          <div class="skill-col"><div class="t">CRAFT</div><p>Hand flat-knitting<br>Office<br>CET-4</p></div>
+        </div>
+      </div>
+    </details>
+    <details class="fold" id="education">
+      <summary><span class="fold-no">04</span><h2 class="fold-title">EDUCATION</h2><span class="fold-plus" aria-hidden="true">+</span></summary>
+      <div class="fold-panel">
+        <div class="edu">
+          <div class="school">Beijing Institute of Fashion Technology</div>
+          <p>B.Eng. Fashion Design &amp; Engineering, 2021–2025<br>Knitwear focus</p>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -1263,14 +1288,15 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
     </div>
     <div class="art-list-wrap" id="artListWrap"><div class="art-list" id="artList"></div></div>
   </article>
-  <div class="commission">
-    <h3 data-i18n="hanyi_commission">委托入口</h3>
-    <p data-i18n="hanyi_commission_p">绘图委托现于以下平台开放，点击直达主页下单。</p>
-    <div class="commission-rows">
-      <a href="https://www.more-more.co/artist/SiHan" target="_blank" rel="noopener"><span class="k">MORE-MORE</span><span class="v">more-more.co/artist/SiHan ↗</span></a>
-      <a href="https://vgen.co/victor48329081" target="_blank" rel="noopener"><span class="k">VGEN</span><span class="v">vgen.co/victor48329081 ↗</span></a>
+  <details class="fold commission" id="commission">
+    <summary><h3 class="fold-title">COMMISSIONS</h3><span class="fold-plus" aria-hidden="true">+</span></summary>
+    <div class="fold-panel">
+      <div class="commission-rows">
+        <a href="https://www.more-more.co/artist/SiHan" target="_blank" rel="noopener"><span class="k">MORE-MORE</span><span class="v">more-more.co/artist/SiHan ↗</span></a>
+        <a href="https://vgen.co/victor48329081" target="_blank" rel="noopener"><span class="k">VGEN</span><span class="v">vgen.co/victor48329081 ↗</span></a>
+      </div>
     </div>
-  </div>
+  </details>
   <div class="hanyi-foot">
     <div class="hanyi-sign">晗逸</div>
     <a class="hanyi-back" href="#stageWrap" data-i18n="hanyi_back">← 回到服装设计师 SUN SIHAN</a>
@@ -1286,13 +1312,17 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 </div>
 
 <footer id="contact">
-  <div class="kick" data-i18n="foot_kick">CONTACT</div>
-  <div class="contact-rows">
-    <a href="tel:15642508890"><span class="k" data-i18n="contact_phone">电话 PHONE</span><span class="v">156 4250 8890</span></a>
-    <a href="mailto:sunsihan1234@gmail.com"><span class="k" data-i18n="contact_email">邮箱 EMAIL</span><span class="v">sunsihan1234@gmail.com</span></a>
-    <button id="copyEmail" type="button"><span class="k" data-i18n="copy_k">一键复制</span><span class="v" data-i18n="copy_v">复制邮箱地址 ↗</span></button>
-  </div>
-  <div class="foot-note"><span data-i18n="foot_note1">孙思晗 SUN SIHAN · 服装设计师</span><span data-i18n="foot_note2">北京服装学院 · 服装设计与工程</span></div>
+  <details class="fold" id="contactFold">
+    <summary><h2 class="fold-title">CONTACT</h2><span class="fold-plus" aria-hidden="true">+</span></summary>
+    <div class="fold-panel">
+      <div class="contact-rows">
+        <a href="tel:15642508890"><span class="k">PHONE</span><span class="v">156 4250 8890</span></a>
+        <a href="mailto:sunsihan1234@gmail.com"><span class="k">EMAIL</span><span class="v">sunsihan1234@gmail.com</span></a>
+        <button id="copyEmail" type="button"><span class="k">COPY</span><span class="v">Copy email ↗</span></button>
+      </div>
+    </div>
+  </details>
+  <div class="foot-note"><span>SUN SIHAN · FASHION DESIGNER</span><span>BEIJING INSTITUTE OF FASHION TECHNOLOGY</span></div>
 </footer>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -1937,9 +1967,9 @@ var I18N={
  scroll_down:'向下滚动',rail_first:'首屏',rail_works:'作品',
  ring_big:'过往项目案例',ring_sub:'55+ PROJECTS <em>·</em> 12 BRANDS <em>·</em> 采纳率约 2/3',
  grid_small:'SELECTED WORKS',grid_title:'代表项目',
- stat1:'独立负责的项目总数<br>一人全流程交付',stat2:'服务的品牌客户<br>国内外多品牌并行',
- stat3:'款式采纳率<br>开发即被选中投产',stat4:'绘图委托经验',stat_years:'年',
- brands_lab:'品牌客户 · BRAND CLIENTS',brand_23ku:'23区（日本 ONWARD）',
+ stat1:'项目',stat2:'品牌客户',
+ stat3:'款式采纳率',stat4:'绘图委托',stat_years:'年',
+ brands_lab:'BRAND CLIENTS',brand_23ku:'23区（日本 ONWARD）',
  exp_title:'工作经历',fly_intro_big:'穿过<em>这九年</em>',
  fly_intro_p:'继续滚动，镜头将依次穿过四道门——从绘图委托、动画与新媒体，一路走到今天的迪尚集团。',
  fly_hint:'滚动穿越',fly_skip:'跳过穿越，直达详情',fly_cta:'查看经历详情',fly_gate:'第{n}道门 · {name}',disc_all_open:'全部打开',disc_all_close:'全部合上',disc_open:'打开唱片',disc_close:'合上唱片',disc_pull:'拉开',disc_pull_aria:'拖动拉开唱片盒，或点按开合；方向键也可开合',disc_cat1:'CURRENT · 服装设计',disc_cat2:'INTERNSHIP · 新媒体',disc_cat3:'INTERNSHIP · 动画',disc_cat4:'FREELANCE · 绘图',
@@ -1961,27 +1991,27 @@ var I18N={
  job4_h:'绘图委托 <span class="role">兼职 · 2016 至今</span>',
  job4_1:'自 2016 年起持续接单至今，在有米画师、B站工坊、微博等平台接单，精通需求解析、创意提案与项目管理；现于 more-more 与 VGen 开放委托。',
  job4_2:'新兴文化 IP 衍生品推广与团购：独立完成选品规划、利润核算、商务洽谈与数据复盘。',
- skills_title:'专业技能',
- skill1:'PS · AI<br>Procreate · SAI<br>CLO3D 三维服装',
- skill2:'AI 秀场展示图<br>AI 走秀视频生成<br>AI 平台测试与 skill 维护',
- skill3:'剪映 · 超级编导<br>新媒体账号运营<br>数据分析',
- skill4:'手摇横机<br>Office 熟练<br>大学英语四级',
- edu_title:'教育经历',edu_school:'北京服装学院',
- edu_p:'服装设计与工程 · 本科（2021.9 – 2025.7）<br>主修针织裁剪服装设计、针织服装结构设计；参与国际时装工作营、校内服饰风采大赛、服工吉祥物设计比赛；曾任班委。',
- foot_kick:'CONTACT',
- contact_phone:'电话 PHONE',contact_email:'邮箱 EMAIL',copy_k:'一键复制',copy_v:'复制邮箱地址 ↗',
- foot_note1:'孙思晗 SUN SIHAN · 服装设计师',foot_note2:'北京服装学院 · 服装设计与工程',
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  sheet_close:'关闭',toast_copied:'邮箱已复制',project:'项目',view_detail:'查看详情',card_aria:'{title}，点击查看详情',
  img_unit:'图',vid_unit:'视频',with_video:'含演示视频',
  demo_video:'演示视频',click_play:'，点击播放',
  gallery:'作品图集',click_enlarge:'点击看大图',enlarge:'放大查看',
  style_videos:'款式视频',style_video:'款式展示视频',lb_label:'图片大图',lb_prev:'上一张',lb_next:'下一张',lb_close:'关闭大图',
- nav_works:'作品',nav_label:'主导航',lang_label:'语言',brandmark_sub:'PORTFOLIO',scroll_tag:'SCROLL',overview_title:'OVERVIEW',exp_en:'EXPERIENCE',skills_en:'SKILLS',edu_en:'EDUCATION',brand_countryroad:'Country Road',brand_spyder:'Spyder',brand_hazzys:'Hazzys',brand_lily:'LILY',brand_yaying:'雅莹',brand_langzi:'朗姿',brand_anthropologie:'Anthropologie',brand_brooks:'Brooks Brothers',brand_pinko:'PINKO',brand_yingjia:'赢家',brand_basque:'BASQUE',job1_badge:'CURRENT',job2_badge:'INTERNSHIP',job3_badge:'INTERNSHIP',job4_badge:'FREELANCE',skill_cat1:'DESIGN',skill_cat2:'AI WORKFLOW',skill_cat3:'MEDIA & DATA',skill_cat4:'CRAFT & MORE',toast_manual:'复制失败，请手动复制：{email}',img_failed:'图片加载失败',video_failed:'视频加载失败',
+ nav_works:'作品',nav_label:'主导航',lang_label:'语言',brandmark_sub:'PORTFOLIO',scroll_tag:'SCROLL',overview_title:'OVERVIEW',exp_en:'EXPERIENCE',brand_countryroad:'Country Road',brand_spyder:'Spyder',brand_hazzys:'Hazzys',brand_lily:'LILY',brand_yaying:'雅莹',brand_langzi:'朗姿',brand_anthropologie:'Anthropologie',brand_brooks:'Brooks Brothers',brand_pinko:'PINKO',brand_yingjia:'赢家',brand_basque:'BASQUE',job1_badge:'CURRENT',job2_badge:'INTERNSHIP',job3_badge:'INTERNSHIP',job4_badge:'FREELANCE',toast_manual:'复制失败，请手动复制：{email}',img_failed:'图片加载失败',video_failed:'视频加载失败',
  dur_fmt:'{m} 分 {s} 秒',nav_hanyi:'Hanyi 绘图',hero_hanyi_btn:'Hanyi 绘图区 →',job4_when:'2016 — 至今',job4_link:'查看 Hanyi 绘图区 →',
 hanyi_title:'Hanyi 绘图',hanyi_en:'ILLUSTRATION',
 hanyi_shape_lab:'形态',shape_cloud:'点云',shape_heart:'爱心',shape_star:'星形',
 cat_fan:'同人插画',cat_oc:'OC原创',cat_comm:'委托/梦图',cat_other:'其他作品',
-hanyi_list:'作品列表',hanyi_motion:'低动效',hanyi_commission:'委托入口',hanyi_commission_p:'绘图委托现于以下平台开放，点击直达主页下单。',
+hanyi_list:'作品列表',hanyi_motion:'低动效',
 hanyi_back:'← 回到服装设计师 SUN SIHAN',art_open:'放大查看：{title}',art_prev:'上一张',art_next:'下一张',art_close:'关闭大图'
 },
 'zh-Hant':{'上裝外套':'上裝外套','VICUTU 威可多抖音账号 · 14.7 万粉丝':'VICUTU 威可多抖音帳號 · 14.7 萬粉絲','少数款式集合':'少數款式集合','毛呢集合':'毛呢集合','风衣集合':'風衣集合','AI 西服设计':'AI 西服設計','AI 连衣裙明星款':'AI 連身裙明星款','礼服':'禮服','针织款':'針織款','3D 效果图':'3D 效果圖','封面款':'封面款','模特上身':'模特兒上身','棉服款 1':'棉服款 1','毛呢款 1':'毛呢款 1','棉服款 2':'棉服款 2','毛呢款 2':'毛呢款 2','棉服款 3':'棉服款 3','毛呢款 3':'毛呢款 3','棉服款 4':'棉服款 4','毛呢款 4':'毛呢款 4','棉服款 5':'棉服款 5','毛呢款 5':'毛呢款 5','棉服款 6':'棉服款 6','毛呢款 6':'毛呢款 6','LILY 款式 01':'LILY 款式 01','LILY 款式 02':'LILY 款式 02','LILY 款式 03':'LILY 款式 03','LILY 款式 04':'LILY 款式 04','LILY 款式 05':'LILY 款式 05','LILY 款式 06':'LILY 款式 06','LILY 款式 07':'LILY 款式 07','LILY 款式 08':'LILY 款式 08','LILY 款式 09':'LILY 款式 09','LILY 款式 10':'LILY 款式 10','连衣裙':'連身裙',
@@ -1991,9 +2021,9 @@ hanyi_back:'← 回到服装设计师 SUN SIHAN',art_open:'放大查看：{title
  scroll_down:'向下捲動',rail_first:'首屏',rail_works:'作品',
  ring_big:'過往專案案例',ring_sub:'55+ PROJECTS <em>·</em> 12 BRANDS <em>·</em> 採納率約 2/3',
  grid_small:'SELECTED WORKS',grid_title:'代表專案',
- stat1:'獨立負責的專案總數<br>一人全流程交付',stat2:'服務的品牌客戶<br>國內外多品牌並行',
- stat3:'款式採納率<br>開發即被選中量產',stat4:'繪圖委託經驗',stat_years:'年',
- brands_lab:'品牌客戶 · BRAND CLIENTS',brand_23ku:'23區（日本 ONWARD）',
+ stat1:'專案',stat2:'品牌客戶',
+ stat3:'款式採納率',stat4:'繪圖委託',stat_years:'年',
+ brands_lab:'BRAND CLIENTS',brand_23ku:'23區（日本 ONWARD）',
  exp_title:'工作經歷',fly_intro_big:'穿過<em>這九年</em>',
  fly_intro_p:'繼續捲動，鏡頭將依次穿過四道門——從繪圖委託、動畫與新媒體，一路走到今天的迪尚集團。',
  fly_hint:'捲動穿越',fly_skip:'跳過穿越，直達詳情',fly_cta:'查看經歷詳情',fly_gate:'第{n}道門 · {name}',disc_all_open:'全部打開',disc_all_close:'全部合上',disc_open:'打開唱片',disc_close:'合上唱片',disc_pull:'拉開',disc_pull_aria:'拖動拉開唱片盒，或點按開合；方向鍵也可開合',disc_cat1:'CURRENT · 服裝設計',disc_cat2:'INTERNSHIP · 新媒體',disc_cat3:'INTERNSHIP · 動畫',disc_cat4:'FREELANCE · 繪圖',
@@ -2015,27 +2045,27 @@ hanyi_back:'← 回到服装设计师 SUN SIHAN',art_open:'放大查看：{title
  job4_h:'繪圖委託 <span class="role">兼職 · 2016 至今</span>',
  job4_1:'自 2016 年起持續接單至今，在有米畫師、B站工坊、微博等平台接單，精通需求解析、創意提案與專案管理；現於 more-more 與 VGen 開放委託。',
  job4_2:'新興文化 IP 周邊商品推廣與團購：獨立完成選品規劃、利潤核算、商務洽談與數據檢討。',
- skills_title:'專業技能',
- skill1:'PS · AI<br>Procreate · SAI<br>CLO3D 3D服裝',
- skill2:'AI 秀場展示圖<br>AI 走秀影片生成<br>AI 平台測試與 skill 維護',
- skill3:'剪映 · 超級編導<br>新媒體帳號營運<br>數據分析',
- skill4:'手搖橫機<br>Office 熟練<br>大學英語四級（CET-4）',
- edu_title:'學歷',edu_school:'北京服裝學院',
- edu_p:'服裝設計與工程 · 學士（2021.9 – 2025.7）<br>主修針織裁剪服裝設計、針織服裝結構設計；參與國際時裝工作營、校內服飾風采大賽、服裝工程學部吉祥物設計比賽；曾任班級幹部。',
- foot_kick:'CONTACT',
- contact_phone:'電話 PHONE',contact_email:'信箱 EMAIL',copy_k:'一鍵複製',copy_v:'複製信箱地址 ↗',
- foot_note1:'孫思晗 SUN SIHAN · 服裝設計師',foot_note2:'北京服裝學院 · 服裝設計與工程',
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  sheet_close:'關閉',toast_copied:'信箱已複製',project:'專案',view_detail:'查看詳情',card_aria:'{title}，點擊查看詳情',
  img_unit:'圖',vid_unit:'影片',with_video:'含演示影片',
  demo_video:'演示影片',click_play:'，點擊播放',
  gallery:'作品圖集',click_enlarge:'點擊看大圖',enlarge:'放大查看',
  style_videos:'款式影片',style_video:'款式展示影片',lb_label:'圖片大圖',lb_prev:'上一張',lb_next:'下一張',lb_close:'關閉大圖',
- nav_works:'作品',nav_label:'主導覽',lang_label:'語言',brandmark_sub:'PORTFOLIO',scroll_tag:'SCROLL',overview_title:'OVERVIEW',exp_en:'EXPERIENCE',skills_en:'SKILLS',edu_en:'EDUCATION',brand_countryroad:'Country Road',brand_spyder:'Spyder',brand_hazzys:'Hazzys',brand_lily:'LILY',brand_yaying:'雅瑩',brand_langzi:'朗姿',brand_anthropologie:'Anthropologie',brand_brooks:'Brooks Brothers',brand_pinko:'PINKO',brand_yingjia:'贏家',brand_basque:'BASQUE',job1_badge:'CURRENT',job2_badge:'INTERNSHIP',job3_badge:'INTERNSHIP',job4_badge:'FREELANCE',skill_cat1:'DESIGN',skill_cat2:'AI WORKFLOW',skill_cat3:'MEDIA & DATA',skill_cat4:'CRAFT & MORE',toast_manual:'複製失敗，請手動複製：{email}',img_failed:'圖片載入失敗',video_failed:'影片載入失敗',
+ nav_works:'作品',nav_label:'主導覽',lang_label:'語言',brandmark_sub:'PORTFOLIO',scroll_tag:'SCROLL',overview_title:'OVERVIEW',exp_en:'EXPERIENCE',brand_countryroad:'Country Road',brand_spyder:'Spyder',brand_hazzys:'Hazzys',brand_lily:'LILY',brand_yaying:'雅瑩',brand_langzi:'朗姿',brand_anthropologie:'Anthropologie',brand_brooks:'Brooks Brothers',brand_pinko:'PINKO',brand_yingjia:'贏家',brand_basque:'BASQUE',job1_badge:'CURRENT',job2_badge:'INTERNSHIP',job3_badge:'INTERNSHIP',job4_badge:'FREELANCE',toast_manual:'複製失敗，請手動複製：{email}',img_failed:'圖片載入失敗',video_failed:'影片載入失敗',
  dur_fmt:'{m} 分 {s} 秒',nav_hanyi:'Hanyi 繪圖',hero_hanyi_btn:'Hanyi 繪圖區 →',job4_when:'2016 — 至今',job4_link:'查看 Hanyi 繪圖區 →',
 hanyi_title:'Hanyi 繪圖',hanyi_en:'ILLUSTRATION',
 hanyi_shape_lab:'形態',shape_cloud:'點雲',shape_heart:'愛心',shape_star:'星形',
 cat_fan:'同人插畫',cat_oc:'OC原創',cat_comm:'委託/夢圖',cat_other:'其他作品',
-hanyi_list:'作品列表',hanyi_motion:'低動效',hanyi_commission:'委託入口',hanyi_commission_p:'繪圖委託現於以下平台開放，點擊直達主頁下單。',
+hanyi_list:'作品列表',hanyi_motion:'低動效',
 hanyi_back:'← 回到服裝設計師 SUN SIHAN',art_open:'放大查看：{title}',art_prev:'上一張',art_next:'下一張',art_close:'關閉大圖'
 },
 en:{'连衣裙':'Dress','上装外套':'Top & jacket','VICUTU 威可多抖音账号 · 14.7 万粉丝':'VICUTU official Douyin account · 147k followers','少数款式集合':'Selected styles','毛呢集合':'Wool coat set','风衣集合':'Trench coat set','AI 西服设计':'AI tailoring design','AI 连衣裙明星款':'AI dress, celebrity style','礼服':'Evening dress','针织款':'Knit style','3D 效果图':'3D rendering','封面款':'Cover style','模特上身':'On model','棉服款 1':'Padded jacket 1','毛呢款 1':'Wool coat 1','棉服款 2':'Padded jacket 2','毛呢款 2':'Wool coat 2','棉服款 3':'Padded jacket 3','毛呢款 3':'Wool coat 3','棉服款 4':'Padded jacket 4','毛呢款 4':'Wool coat 4','棉服款 5':'Padded jacket 5','毛呢款 5':'Wool coat 5','棉服款 6':'Padded jacket 6','毛呢款 6':'Wool coat 6','LILY 款式 01':'LILY style 01','LILY 款式 02':'LILY style 02','LILY 款式 03':'LILY style 03','LILY 款式 04':'LILY style 04','LILY 款式 05':'LILY style 05','LILY 款式 06':'LILY style 06','LILY 款式 07':'LILY style 07','LILY 款式 08':'LILY style 08','LILY 款式 09':'LILY style 09','LILY 款式 10':'LILY style 10',
@@ -2045,8 +2075,8 @@ en:{'连衣裙':'Dress','上装外套':'Top & jacket','VICUTU 威可多抖音账
  scroll_down:'Scroll down',rail_first:'Intro',rail_works:'Works',
  ring_big:'Past Projects',ring_sub:'55+ PROJECTS <em>·</em> 12 BRANDS <em>·</em> ~2/3 ADOPTED',
  grid_small:'PORTFOLIO',grid_title:'Selected Projects',
- stat1:'Projects owned end-to-end<br>delivered solo, start to finish',stat2:'Brand clients served<br>multiple brands in parallel',
- stat3:'Style adoption rate<br>selected for production',stat4:'Illustration commissions',stat_years:'yrs',
+ stat1:'Projects',stat2:'Brand clients',
+ stat3:'Style adoption',stat4:'Illustration commissions',stat_years:'yrs',
  brands_lab:'BRAND CLIENTS',brand_23ku:'23ku (ONWARD, Japan)',
  exp_title:'Experience',fly_intro_big:'Through <em>nine years</em>',
  fly_intro_p:'Keep scrolling — the camera passes through four doors: illustration commissions, animation, new media, and on to Dishang Group today.',
@@ -2069,27 +2099,27 @@ en:{'连衣裙':'Dress','上装外套':'Top & jacket','VICUTU 威可多抖音账
  job4_h:'Illustration Commissions <span class="role">Freelance · since 2016</span>',
  job4_1:'Taking commissions continuously since 2016 on Youmi Huashi, Bilibili Workshop, Weibo and other platforms; fluent in brief analysis, creative proposals and project management. Commissions are now open on more-more and VGen.',
  job4_2:'Promotion and group buying for emerging-culture IP merchandise: product selection, margin accounting, business negotiation and data review, all handled independently.',
- skills_title:'Skills',
- skill1:'PS · AI<br>Procreate · SAI<br>CLO3D 3D garments',
- skill2:'AI runway visuals<br>AI catwalk video generation<br>AI platform testing &amp; AI skill maintenance',
- skill3:'CapCut · Chaoji Biandao<br>New-media account operation<br>Data analysis',
- skill4:'Hand flat-knitting machine<br>Proficient in Office<br>CET-4 (College English)',
- edu_title:'Education',edu_school:'Beijing Institute of Fashion Technology',
- edu_p:'Fashion Design &amp; Engineering · Bachelor’s (2021.9 – 2025.7)<br>Focused on knitwear cutting and knit garment structure design; joined an international fashion workshop, campus fashion contests and the faculty mascot design competition; served as class committee member.',
- foot_kick:'CONTACT',
- contact_phone:'PHONE',contact_email:'EMAIL',copy_k:'COPY',copy_v:'Copy email address ↗',
- foot_note1:'SUN SIHAN · FASHION DESIGNER',foot_note2:'BEIJING INSTITUTE OF FASHION TECHNOLOGY · FASHION DESIGN & ENGINEERING',
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  sheet_close:'Close',toast_copied:'Email copied',project:'Project',view_detail:'View details',card_aria:'{title} — click for details',
  img_unit:'images',vid_unit:'videos',with_video:'with demo video',
  demo_video:'Demo video',click_play:', tap to play',
  gallery:'Gallery',click_enlarge:'click to enlarge',enlarge:'Enlarge',
  style_videos:'Style videos',style_video:'Style showcase video',lb_label:'Image viewer',lb_prev:'Previous image',lb_next:'Next image',lb_close:'Close viewer',
- nav_works:'Works',nav_label:'Main navigation',lang_label:'Language',brandmark_sub:'PORTFOLIO',scroll_tag:'↓',overview_title:'OVERVIEW',exp_en:'',skills_en:'',edu_en:'',brand_countryroad:'Country Road',brand_spyder:'Spyder',brand_hazzys:'Hazzys',brand_lily:'LILY',brand_yaying:'Yaying',brand_langzi:'Langzi',brand_anthropologie:'Anthropologie',brand_brooks:'Brooks Brothers',brand_pinko:'PINKO',brand_yingjia:'Yingjia',brand_basque:'BASQUE',job1_badge:'CURRENT',job2_badge:'INTERNSHIP',job3_badge:'INTERNSHIP',job4_badge:'FREELANCE',skill_cat1:'DESIGN',skill_cat2:'AI WORKFLOW',skill_cat3:'MEDIA & DATA',skill_cat4:'CRAFT & MORE',toast_manual:'Copy failed — please copy manually: {email}',img_failed:'Image failed to load',video_failed:'Video failed to load',
+ nav_works:'Works',nav_label:'Main navigation',lang_label:'Language',brandmark_sub:'PORTFOLIO',scroll_tag:'↓',overview_title:'OVERVIEW',exp_en:'',brand_countryroad:'Country Road',brand_spyder:'Spyder',brand_hazzys:'Hazzys',brand_lily:'LILY',brand_yaying:'Yaying',brand_langzi:'Langzi',brand_anthropologie:'Anthropologie',brand_brooks:'Brooks Brothers',brand_pinko:'PINKO',brand_yingjia:'Yingjia',brand_basque:'BASQUE',job1_badge:'CURRENT',job2_badge:'INTERNSHIP',job3_badge:'INTERNSHIP',job4_badge:'FREELANCE',toast_manual:'Copy failed — please copy manually: {email}',img_failed:'Image failed to load',video_failed:'Video failed to load',
  dur_fmt:'{m} min {s} sec',nav_hanyi:'Hanyi Art',hero_hanyi_btn:'Hanyi illustration →',job4_when:'2016 — Present',job4_link:'See the Hanyi illustration section →',
 hanyi_title:'Hanyi Illustration',hanyi_en:'',
 hanyi_shape_lab:'Shape',shape_cloud:'Point cloud',shape_heart:'Heart',shape_star:'Star',
 cat_fan:'Fan art',cat_oc:'Original OC',cat_comm:'Commissions',cat_other:'Other works',
-hanyi_list:'Works',hanyi_motion:'Reduce motion',hanyi_commission:'Commissions',hanyi_commission_p:'Illustration commissions are open on the platforms below — select one to order.',
+hanyi_list:'Works',hanyi_motion:'Reduce motion',
 hanyi_back:'← Back to SUN SIHAN, fashion designer',art_open:'Enlarge: {title}',art_prev:'Previous image',art_next:'Next image',art_close:'Close viewer'
 },
 ja:{'连衣裙':'ワンピース','上装外套':'トップス＆ジャケット','VICUTU 威可多抖音账号 · 14.7 万粉丝':'VICUTU公式Douyinアカウント · フォロワー14.7万人','少数款式集合':'セレクトスタイル','毛呢集合':'ウールコートセット','风衣集合':'トレンチコートセット','AI 西服设计':'AIスーツデザイン','AI 连衣裙明星款':'AIワンピース スター型','礼服':'ドレス','针织款':'ニットスタイル','3D 效果图':'3Dレンダリング','封面款':'表紙スタイル','模特上身':'着用写真','棉服款 1':'中綿ジャケット 1','毛呢款 1':'ウールコート 1','棉服款 2':'中綿ジャケット 2','毛呢款 2':'ウールコート 2','棉服款 3':'中綿ジャケット 3','毛呢款 3':'ウールコート 3','棉服款 4':'中綿ジャケット 4','毛呢款 4':'ウールコート 4','棉服款 5':'中綿ジャケット 5','毛呢款 5':'ウールコート 5','棉服款 6':'中綿ジャケット 6','毛呢款 6':'ウールコート 6','LILY 款式 01':'LILY スタイル 01','LILY 款式 02':'LILY スタイル 02','LILY 款式 03':'LILY スタイル 03','LILY 款式 04':'LILY スタイル 04','LILY 款式 05':'LILY スタイル 05','LILY 款式 06':'LILY スタイル 06','LILY 款式 07':'LILY スタイル 07','LILY 款式 08':'LILY スタイル 08','LILY 款式 09':'LILY スタイル 09','LILY 款式 10':'LILY スタイル 10',
@@ -2099,9 +2129,9 @@ ja:{'连衣裙':'ワンピース','上装外套':'トップス＆ジャケット
  scroll_down:'スクロール',rail_first:'トップ',rail_works:'作品',
  ring_big:'過去のプロジェクト事例',ring_sub:'55+ PROJECTS <em>·</em> 12 BRANDS <em>·</em> 採用率 約2/3',
  grid_small:'SELECTED WORKS',grid_title:'代表プロジェクト',
- stat1:'単独で担当したプロジェクト数<br>一人で全工程を納品',stat2:'担当ブランドクライアント<br>国内外の複数ブランドを並行担当',
- stat3:'スタイル採用率<br>開発後すぐに生産採用',stat4:'イラスト依頼の経験',stat_years:'年',
- brands_lab:'ブランドクライアント',brand_23ku:'23区（日本 ONWARD）',
+ stat1:'プロジェクト',stat2:'ブランドクライアント',
+ stat3:'スタイル採用率',stat4:'イラスト依頼',stat_years:'年',
+ brands_lab:'BRAND CLIENTS',brand_23ku:'23区（日本 ONWARD）',
  exp_title:'職務経歴',fly_intro_big:'<em>9年間</em>を抜けて',
  fly_intro_p:'スクロールを続けると、カメラは4つの扉を順にくぐります——イラスト依頼、アニメ、新メディア、そして現在の迪尚集団へ。',
  fly_hint:'スクロールで進む',fly_skip:'スキップして詳細へ',fly_cta:'経歴の詳細を見る',fly_gate:'第{n}の扉 · {name}',disc_all_open:'すべて開く',disc_all_close:'すべて閉じる',disc_open:'ディスクを開く',disc_close:'ディスクを閉じる',disc_pull:'開く',disc_pull_aria:'ドラッグでケースを開く、またはタップで開閉。矢印キーでも操作できます',disc_cat1:'CURRENT · ファッションデザイン',disc_cat2:'INTERNSHIP · ニューメディア',disc_cat3:'INTERNSHIP · アニメーション',disc_cat4:'FREELANCE · イラスト',
@@ -2123,27 +2153,27 @@ ja:{'连衣裙':'ワンピース','上装外套':'トップス＆ジャケット
  job4_h:'イラスト依頼 <span class="role">フリーランス · 2016年から現在</span>',
  job4_1:'2016年から現在まで、有米画師、Bilibili工房、Weiboなどで継続して受注。要件解析、企画提案、プロジェクト管理に精通。現在は more-more と VGen で依頼受付中。',
  job4_2:'新興文化IPグッズのプロモーションと共同購入：商品選定、利益試算、商談、データ振り返りまで単独で完遂。',
- skills_title:'専門スキル',
- skill1:'PS · AI<br>Procreate · SAI<br>CLO3D 3D服装',
- skill2:'AIランウェイ画像<br>AIウォーキング動画生成<br>AIプラットフォームテストとスキル保守',
- skill3:'剪映（CapCut）・超級編導<br>ニューメディアアカウント運営<br>データ分析',
- skill4:'手動横編み機<br>Office操作に熟練<br>中国大学英語試験4級（CET-4）',
- edu_title:'学歴',edu_school:'北京服装学院',
- edu_p:'服装デザイン・エンジニアリング · 学士（2021.9 – 2025.7）<br>ニット裁断とニット服装の構造設計を専攻。国際ファッションワークショップ、学内服飾コンテスト、学部マスコット設計コンペに参加。クラス委員を歴任。',
- foot_kick:'CONTACT',
- contact_phone:'電話 PHONE',contact_email:'メール EMAIL',copy_k:'ワンタップコピー',copy_v:'メールアドレスをコピー ↗',
- foot_note1:'孫思晗 SUN SIHAN · 服装デザイナー',foot_note2:'北京服装学院 · 服装デザイン・エンジニアリング',
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  sheet_close:'閉じる',toast_copied:'メールをコピーしました',project:'プロジェクト',view_detail:'詳細を見る',card_aria:'{title}、クリックで詳細',
  img_unit:'枚',vid_unit:'本の動画',with_video:'デモ動画付き',
  demo_video:'デモ動画',click_play:'、タップで再生',
  gallery:'作品ギャラリー',click_enlarge:'クリックで拡大',enlarge:'拡大表示',
  style_videos:'スタイル動画',style_video:'スタイル展示動画',lb_label:'画像ビューア',lb_prev:'前の画像',lb_next:'次の画像',lb_close:'ビューアを閉じる',
- nav_works:'作品',nav_label:'メインナビゲーション',lang_label:'言語',brandmark_sub:'PORTFOLIO',scroll_tag:'SCROLL',overview_title:'OVERVIEW',exp_en:'EXPERIENCE',skills_en:'SKILLS',edu_en:'EDUCATION',brand_countryroad:'Country Road',brand_spyder:'Spyder',brand_hazzys:'Hazzys',brand_lily:'LILY',brand_yaying:'雅瑩',brand_langzi:'朗姿',brand_anthropologie:'Anthropologie',brand_brooks:'Brooks Brothers',brand_pinko:'PINKO',brand_yingjia:'贏家',brand_basque:'BASQUE',job1_badge:'CURRENT',job2_badge:'INTERNSHIP',job3_badge:'INTERNSHIP',job4_badge:'FREELANCE',skill_cat1:'DESIGN',skill_cat2:'AI WORKFLOW',skill_cat3:'MEDIA & DATA',skill_cat4:'CRAFT & MORE',toast_manual:'コピーできませんでした。手動でコピーしてください：{email}',img_failed:'画像を読み込めませんでした',video_failed:'動画を読み込めませんでした',
+ nav_works:'作品',nav_label:'メインナビゲーション',lang_label:'言語',brandmark_sub:'PORTFOLIO',scroll_tag:'SCROLL',overview_title:'OVERVIEW',exp_en:'EXPERIENCE',brand_countryroad:'Country Road',brand_spyder:'Spyder',brand_hazzys:'Hazzys',brand_lily:'LILY',brand_yaying:'雅瑩',brand_langzi:'朗姿',brand_anthropologie:'Anthropologie',brand_brooks:'Brooks Brothers',brand_pinko:'PINKO',brand_yingjia:'贏家',brand_basque:'BASQUE',job1_badge:'CURRENT',job2_badge:'INTERNSHIP',job3_badge:'INTERNSHIP',job4_badge:'FREELANCE',toast_manual:'コピーできませんでした。手動でコピーしてください：{email}',img_failed:'画像を読み込めませんでした',video_failed:'動画を読み込めませんでした',
  dur_fmt:'{m}分{s}秒',nav_hanyi:'Hanyi イラスト',hero_hanyi_btn:'Hanyi イラストへ →',job4_when:'2016 — 現在',job4_link:'Hanyi イラストを見る →',
 hanyi_title:'Hanyi イラスト',hanyi_en:'ILLUSTRATION',
 hanyi_shape_lab:'かたち',shape_cloud:'点群',shape_heart:'ハート',shape_star:'星形',
 cat_fan:'二次創作',cat_oc:'OC・オリジナル',cat_comm:'依頼・夢絵',cat_other:'その他',
-hanyi_list:'作品一覧',hanyi_motion:'動きを減らす',hanyi_commission:'依頼受付',hanyi_commission_p:'イラスト依頼は下記プラットフォームで受付中。クリックで各ページへ。',
+hanyi_list:'作品一覧',hanyi_motion:'動きを減らす',
 hanyi_back:'← 服装デザイナー SUN SIHAN へ戻る',art_open:'拡大表示：{title}',art_prev:'前の画像',art_next:'次の画像',art_close:'閉じる'
 }
 };
@@ -3377,6 +3407,27 @@ if(location.hash==='#hanyi'){
       });
     }).observe(document.documentElement,{childList:true,subtree:true});
   }
+})();
+</script>
+<script>
+/* Folded rows stay shut while scrolling; a nav link or URL hash that
+   points at one (#skills / #education / #commission / #contact)
+   opens it, so the click that brought the visitor there is the
+   click that reveals the content. */
+(function(){
+  var MAP={'#skills':'skillsFold','#education':'education',
+           '#commission':'commission','#contact':'contactFold'};
+  function openFold(hash){
+    var id=MAP[hash]; if(!id)return;
+    var d=document.getElementById(id);
+    if(d&&!d.open)d.open=true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(a)openFold(a.getAttribute('href'));
+  });
+  window.addEventListener('hashchange',function(){openFold(location.hash);});
+  openFold(location.hash);
 })();
 </script>
 </body></html>
