@@ -678,8 +678,8 @@ img,video,canvas{max-width:100%}
   border:1px solid rgba(167,188,189,.35);border-radius:14px;
   overflow:hidden;text-align:left;color:var(--body);cursor:pointer;transition:border-color .25s,transform .25s}
 .art-card:hover{border-color:rgba(224,130,188,.8);transform:translateY(-3px)}
-.art-card img{display:block;width:100%;height:auto}
-.art-card .art-fallback{display:flex;align-items:center;justify-content:center;min-height:180px;
+.art-card img{display:block;width:100%;height:100%;object-fit:cover}
+.art-card .art-fallback{display:flex;align-items:center;justify-content:center;height:100%;min-height:180px;box-sizing:border-box;
   padding:16px;text-align:center;font-size:14px;font-weight:500;color:var(--body)}
 .art-card[hidden]{display:none}
 @media(max-width:900px){.art-list{columns:2}}
@@ -850,23 +850,29 @@ img,video,canvas{max-width:100%}
 .hinge{background:linear-gradient(90deg,#122623,#3d6a64 55%,#122623)}
 .case-shadow{background:radial-gradient(ellipse at center,rgba(8,26,24,.62),rgba(8,26,24,.28) 46%,transparent 70%)}
 
-/* --- Hanyi works list as a disc case: cat cover, drag to reveal --- */
+/* --- Hanyi works list as a disc case: cat cover, drag to reveal ---
+   Reveal must not depend on grid fr-row sizing or on image load
+   timing (both can collapse to zero height in Safari while the
+   lazy thumbs are still loading, clipping all 31 works): the wrap
+   is plain display none/block with an opacity/transform pop, and
+   every card reserves its aspect ratio up front
+   so the full height is correct before any image arrives. */
 .art-disc{display:block;padding:clamp(26px,4vw,42px) 0 4px;border-bottom:0}
 .art-disc .disc-side{position:static;width:min(660px,100%);margin:0 auto}
 .art-disc .case-tilt{width:min(56%,360px)}
 .art-disc .disc-ctl{width:min(56%,360px)}
-.art-list-wrap{display:grid;grid-template-rows:0fr;margin-top:0;opacity:0;visibility:hidden;
-  transition:grid-template-rows .85s cubic-bezier(.3,.9,.3,1),margin-top .85s cubic-bezier(.3,.9,.3,1),opacity .5s ease,visibility 0s linear .85s}
-.art-list-wrap>.art-list{overflow:hidden;min-height:0}
-.art-disc.is-open .art-list-wrap{grid-template-rows:1fr;margin-top:36px;opacity:1;visibility:visible;
-  transition:grid-template-rows .85s cubic-bezier(.3,.9,.3,1),margin-top .85s cubic-bezier(.3,.9,.3,1),opacity .55s ease .18s,visibility 0s}
+.art-list-wrap{display:none;margin-top:36px;scroll-margin-top:84px}
+.art-disc.is-open .art-list-wrap{display:block}
+.art-disc.is-open .art-card{animation:art-pop .55s cubic-bezier(.2,.9,.3,1.15) backwards}
+@keyframes art-pop{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
 .art-disc .disc-toggle,.art-disc .disc-when{white-space:nowrap}
+.cover{cursor:pointer;touch-action:pan-y}
 @media(max-width:860px){
   .art-disc .case-tilt{width:min(54vw,340px)}
   .art-disc .disc-ctl{width:min(74vw,340px)}
 }
 @media(prefers-reduced-motion:reduce){
-  .art-list-wrap,.art-disc.is-open .art-list-wrap{transition:none}
+  .art-disc.is-open .art-card{animation:none}
 }
 
 @media(max-width:860px){
@@ -3046,6 +3052,8 @@ function renderList(){
     shown++;
     var card=document.createElement('button');
     card.type='button';card.className='art-card';
+    if(a.ar)card.style.aspectRatio=String(a.ar);
+    card.style.animationDelay=(Math.min(i,20)*45)+'ms';
     var img=document.createElement('img');
     img.alt=title(a);img.loading='lazy';img.decoding='async';
     img.addEventListener('error',function(){
@@ -3140,7 +3148,7 @@ if(location.hash==='#hanyi'){
    swing with a damped overshoot; short of it, the cover eases shut.
    --open (0..1) drives contact shadow, tray shading and cover shade. */
 (function(){
-  var OPEN_DEG=-132, THRESH=-58;
+  var OPEN_DEG=-132, THRESH=-40;
   var rows=[].slice.call(document.querySelectorAll('[data-disc],[data-disc-works]'));
   if(!rows.length)return;
   var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3190,35 +3198,76 @@ if(location.hash==='#hanyi'){
       else{st.anim=null;setAngle(st,target);anim.cancel();}
     })();
   }
+  function revealWorks(st,open){
+    var wrap=st.wrap; if(!wrap)return;
+    if(st.wrapAnim){st.wrapAnim.cancel();st.wrapAnim=null;}
+    wrap.style.display='';
+    if(open){
+      /* thumbs were lazy inside a hidden box: load them now */
+      var imgs=wrap.querySelectorAll('img');
+      for(var i=0;i<imgs.length;i++)imgs[i].loading='eager';
+      if(!reduced){
+        /* pop via opacity/transform only: animating the height of a
+           several-thousand-pixel multi-column list forces a full
+           re-layout every frame and can stall or collapse in Safari */
+        st.wrapAnim=wrap.animate([
+          {opacity:0,transform:'translateY(26px)'},
+          {opacity:1,transform:'translateY(0)'}
+        ],{duration:560,easing:'cubic-bezier(.2,.9,.3,1)'});
+      }
+      /* if the works would land below the fold, bring them up */
+      var top=wrap.getBoundingClientRect().top;
+      if(top>window.innerHeight*0.72)
+        setTimeout(function(){
+          if(st.open)wrap.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+        },380);
+    }else if(!reduced){
+      /* is-open is already removed (display:none): keep it shown
+         just long enough to fade, then hand back to the CSS */
+      wrap.style.display='block';
+      var anim=wrap.animate([
+        {opacity:1,transform:'translateY(0)'},
+        {opacity:0,transform:'translateY(18px)'}
+      ],{duration:280,easing:'ease-in'});
+      st.wrapAnim=anim;
+      anim.onfinish=anim.oncancel=function(){
+        if(st.wrapAnim!==anim)return; st.wrapAnim=null;
+        wrap.style.display='';
+      };
+    }
+  }
   function setOpen(st,open,animate){
+    var was=st.open;
     st.open=open; syncAria(st);
     if(animate===false){if(st.anim){st.anim.cancel();st.anim=null;}setAngle(st,open?OPEN_DEG:0);}
     else animateTo(st,open?OPEN_DEG:0);
+    if(was!==open)revealWorks(st,open);
     refreshAllBtn();
   }
 
   var states=rows.map(function(row){
     var st={row:row,cover:row.querySelector('.cover'),tab:row.querySelector('[data-pull]'),
-            toggle:row.querySelector('[data-toggle]'),angle:0,open:false,anim:null};
+            toggle:row.querySelector('[data-toggle]'),wrap:row.querySelector('.art-list-wrap'),
+            angle:0,open:false,anim:null,wrapAnim:null};
     setAngle(st,0); syncAria(st);
 
     st.toggle.addEventListener('click',function(){setOpen(st,!st.open);});
 
     var drag=null, suppressClick=false;
-    st.tab.addEventListener('pointerdown',function(e){
+    st.cover.addEventListener('pointerdown',function(e){
       if(e.button!=null&&e.button!==0)return;
       if(st.anim){st.anim.cancel();st.anim=null;}
       drag={id:e.pointerId,x0:e.clientX,a0:st.angle,moved:false,
             samples:[{x:e.clientX,t:performance.now()}]};
-      try{st.tab.setPointerCapture(e.pointerId);}catch(_){}
+      try{st.cover.setPointerCapture(e.pointerId);}catch(_){}
     });
-    st.tab.addEventListener('pointermove',function(e){
+    st.cover.addEventListener('pointermove',function(e){
       if(!drag||e.pointerId!==drag.id)return;
       var dx=e.clientX-drag.x0;
       if(Math.abs(dx)>4)drag.moved=true;
       if(!drag.moved)return;
       /* pull left = swing open; slight resistance past both ends */
-      var deg=drag.a0+dx*0.42;
+      var deg=drag.a0+dx*0.6;
       if(deg>0)deg*=0.25;
       if(deg<OPEN_DEG)deg=OPEN_DEG+(deg-OPEN_DEG)*0.25;
       setAngle(st,deg);
@@ -3232,12 +3281,12 @@ if(location.hash==='#hanyi'){
       suppressClick=true;
       var s=d.samples, vel=0;
       if(s.length>1){var dt=s[s.length-1].t-s[0].t; if(dt>0)vel=(s[s.length-1].x-s[0].x)/dt;}
-      var open = vel<-0.35 ? true : vel>0.35 ? false : st.angle<THRESH;
+      var open = vel<-0.25 ? true : vel>0.25 ? false : st.angle<THRESH;
       setOpen(st,open);
     }
-    st.tab.addEventListener('pointerup',endDrag);
-    st.tab.addEventListener('pointercancel',endDrag);
-    st.tab.addEventListener('click',function(){
+    st.cover.addEventListener('pointerup',endDrag);
+    st.cover.addEventListener('pointercancel',endDrag);
+    st.cover.addEventListener('click',function(){
       if(suppressClick){suppressClick=false;return;}
       setOpen(st,!st.open);
     });
