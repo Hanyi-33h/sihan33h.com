@@ -256,6 +256,57 @@ a{color:inherit}
   .card .desc{display:none}
   .card .glyph{font-size:36cqw;top:6%}
 }
+
+/* ============ SPARKLING WHITE STARS -> POSTCARDS ============
+   First screen: ten sparkling white stars float where the postcards
+   will be (size / tilt / twinkle phase differ per star). Scroll
+   drives the morph per card (see render()): each star spins and
+   swells while its postcard unfolds from inside it, then the star
+   shrinks and fades as the cards gather into the ring. Reverse
+   scroll folds the postcard back into the star. Postcards carry
+   photo + title only. The small centre intro star keeps its own
+   size further below. */
+.face.front{opacity:var(--card-o,0);
+ transform:translateZ(0) rotate(calc(var(--card-r,0)*1deg)) rotateY(calc(var(--card-ry,0)*1deg)) scale(var(--card-s,.2))}
+.face.front .shot{bottom:20%}
+.face.front .cap{height:17%}
+.face.back{background:radial-gradient(circle at 50% 46%,rgba(224,130,188,.16),transparent 34%),var(--cream)}
+.card-star{position:absolute;inset:0;z-index:3;pointer-events:none;display:flex;align-items:center;justify-content:center;
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;opacity:var(--star-o,1);
+ transform:translateZ(10px) rotate(calc(var(--star-r,0)*1deg)) scale(calc(var(--star-base,.92)*var(--star-morph,1)))}
+.star-glow{position:absolute;left:50%;top:50%;width:114cqw;height:114cqw;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,255,255,.88) 0%,rgba(255,214,232,.50) 30%,rgba(224,130,188,.16) 47%,transparent 63%);
+ transform:translate(-50%,-50%) scale(var(--star-glow,1))}
+.star-main{position:relative;width:92cqw;height:92cqw;overflow:visible;
+ filter:drop-shadow(0 0 12px rgba(255,255,255,.95)) drop-shadow(0 14px 28px rgba(224,130,188,.55));
+ will-change:transform;animation:starTwinkle var(--tw-dur,2.8s) ease-in-out var(--tw-delay,0s) infinite}
+/* scale-only twinkle: animating drop-shadow filters on ten large
+   stars would repaint every frame and fight the scroll morph */
+@keyframes starTwinkle{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.star-glint{position:absolute;background:#fff;pointer-events:none;
+ clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+ filter:drop-shadow(0 0 8px rgba(255,255,255,.95)) drop-shadow(0 0 16px rgba(224,130,188,.8));
+ animation:starGlint 1.9s ease-in-out infinite}
+.star-glint.g1{top:8%;right:6%;width:14cqw;height:14cqw;animation-delay:calc(var(--tw-delay,0s) + .45s)}
+.star-glint.g2{bottom:12%;left:4%;width:10cqw;height:10cqw;animation-delay:calc(var(--tw-delay,0s) + 1.05s)}
+.star-glint.g3{top:17%;left:1%;width:7.5cqw;height:7.5cqw;animation-delay:calc(var(--tw-delay,0s) + 1.5s)}
+@keyframes starGlint{0%,100%{opacity:0;transform:scale(.25) rotate(0deg)}45%,60%{opacity:1}50%{transform:scale(1.25) rotate(50deg)}}
+@media(prefers-reduced-motion:reduce){.star-main,.star-glint{animation:none}}
+/* Mobile flow grid: the star covers its cell and spins open into the
+   postcard when scrolled into view (.star-open, script at page end). */
+@media(max-width:760px){
+ .card .face.front{opacity:0;transform:rotate(-16deg) scale(.24);
+  transition:opacity .55s ease .18s,transform .95s cubic-bezier(.34,1.25,.4,1) .12s}
+ .card.star-open .face.front{opacity:1;transform:none}
+ .card .card-star{transition:opacity .6s ease .22s,transform .95s cubic-bezier(.34,1.2,.4,1)}
+ .card.star-open .card-star{opacity:0;visibility:hidden;
+  transform:rotate(165deg) scale(calc(var(--star-base,.92)*1.3));
+  transition:opacity .6s ease .22s,transform .95s cubic-bezier(.34,1.2,.4,1),visibility 0s linear 1s}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+ .card .face.front,.card .card-star{transition:none}
+}
+
 .rail{position:absolute;z-index:60;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);
   display:flex;flex-direction:column;gap:18px;align-items:center}
 .rail i{width:7px;height:7px;border-radius:50%;background:rgba(237,236,219,.75);box-shadow:0 0 0 1px rgba(224,130,188,.5);transition:all .35s}
@@ -623,6 +674,33 @@ img,video,canvas{max-width:100%}
   color:#234a48;background:rgba(237,236,219,.78);border:1px solid rgba(230,116,142,.65);border-radius:999px;padding:10px 22px;
   backdrop-filter:blur(6px);box-shadow:0 10px 26px rgba(109,68,104,.22);transition:background .25s,color .25s}
 .hero-hanyi:hover{background:var(--red);color:#fff}
+/* intro folded behind a single white star; click to unfold */
+.hero-star{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;
+  width:46px;height:46px;margin-top:12px;padding:0;border:none;background:transparent;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.hero-star svg{width:31px;height:31px;fill:#fff;
+  filter:drop-shadow(0 0 7px rgba(255,255,255,.95)) drop-shadow(0 3px 9px rgba(224,130,188,.75));
+  transition:transform .55s cubic-bezier(.34,1.4,.4,1);animation:heroStarTwinkle 2.6s ease-in-out infinite}
+/* flashing sparkles around the white star */
+.hero-star{position:relative}
+.hero-star::before,.hero-star::after{content:"";position:absolute;pointer-events:none;background:#fff;
+ clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+ filter:drop-shadow(0 0 7px rgba(255,255,255,.95)) drop-shadow(0 0 14px rgba(224,130,188,.8));
+ animation:heroSparkle 1.9s ease-in-out infinite}
+.hero-star::before{top:0;right:-2px;width:15px;height:15px}
+.hero-star::after{bottom:2px;left:-2px;width:10px;height:10px;animation-delay:.95s}
+@keyframes heroSparkle{0%,100%{opacity:0;transform:scale(.25) rotate(0deg)}45%,60%{opacity:1}50%{transform:scale(1.2) rotate(50deg)}}
+.hero-star:hover svg{transform:scale(1.14) rotate(14deg)}
+.hero-star:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:3px;border-radius:50%}
+.hero.intro-open .hero-star svg{animation:none;transform:rotate(72deg) scale(1.1)}
+@keyframes heroStarTwinkle{0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px rgba(255,255,255,.8)) drop-shadow(0 3px 9px rgba(224,130,188,.6))}
+50%{transform:scale(1.16);filter:drop-shadow(0 0 16px rgba(255,255,255,1)) drop-shadow(0 0 30px rgba(255,194,209,.95)) drop-shadow(0 3px 12px rgba(224,130,188,.85))}}
+.hero-intro{max-height:0;opacity:0;visibility:hidden;overflow:hidden;transform:translateY(-8px) scale(.985);
+  transition:max-height .6s ease,opacity .45s ease,transform .6s ease,visibility 0s linear .6s}
+.hero-intro p{margin-top:2px}
+.hero.intro-open .hero-intro{max-height:340px;opacity:1;visibility:visible;transform:none;
+  transition:max-height .6s ease,opacity .45s ease .08s,transform .6s ease}
+@media (prefers-reduced-motion:reduce){.hero-star svg,.hero-star::before,.hero-star::after{animation:none;transition:none}.hero-intro{transition:none}}
 .job-hanyi-link{color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(79,218,220,.5)}
 .job-hanyi-link:hover{color:var(--red);border-color:var(--red)}
 #hanyi{scroll-margin-top:24px}
@@ -1039,7 +1117,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
     <div class="hero" id="hero">
       <div class="kicker" data-i18n="hero_kicker">服装设计师 · FASHION DESIGNER</div>
       <h1><span data-i18n="hero_name">SUN SIHAN</span></h1>
-      <p data-i18n-html="hero_p">北京服装学院服装设计与工程本科，主修针织。现任<b>迪尚集团高级时装第一中心</b>服装设计师，独立负责 <b>55+ 个项目</b>，服务 12 个国内外品牌客户，款式采纳率约三分之二<span class="long">——以 AI + CLO3D 数字化设计，跑在 ODM 开发的最前面</span>。</p>
+      <button class="hero-star" id="heroStar" type="button" aria-expanded="false" aria-controls="heroIntro" aria-label="展开 / 收起介绍" data-i18n-aria="hero_intro_toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.9 7.4.6-5.6 4.9 1.7 7.2L12 17.7l-6.4 3.7 1.7-7.2-5.6-4.9 7.4-.6z"/></svg></button>
+      <div class="hero-intro" id="heroIntro"><p data-i18n-html="hero_p">北京服装学院服装设计与工程本科，主修针织。现任<b>迪尚集团高级时装第一中心</b>服装设计师，独立负责 <b>55+ 个项目</b>，服务 12 个国内外品牌客户，款式采纳率约三分之二<span class="long">——以 AI + CLO3D 数字化设计，跑在 ODM 开发的最前面</span>。</p></div>
       <a class="hero-hanyi" href="#hanyi" data-i18n="hero_hanyi_btn">Hanyi 绘图区 →</a>
     </div>
 
@@ -1570,26 +1649,54 @@ function galGroups(p){
 function galCount(p){
   return galGroups(p).reduce(function(a,g){return a+g.items.length;},0);
 }
+/* Ten sparkling white stars, one per project, same order:
+   base size, resting tilt, spin direction, twinkle phase/speed. */
+var STARS=[
+ {base:.94,tilt:-12,dir:1,delay:-.2,dur:2.7},
+ {base:.85,tilt:9,dir:-1,delay:-1.1,dur:3.1},
+ {base:.97,tilt:-6,dir:1,delay:-.6,dur:2.5},
+ {base:.88,tilt:14,dir:-1,delay:-1.7,dur:3.3},
+ {base:.83,tilt:-15,dir:1,delay:-.9,dur:2.9},
+ {base:.95,tilt:7,dir:-1,delay:-2.2,dur:2.6},
+ {base:.87,tilt:-9,dir:1,delay:-.4,dur:3.2},
+ {base:.99,tilt:11,dir:-1,delay:-1.4,dur:2.8},
+ {base:.84,tilt:-13,dir:1,delay:-2.6,dur:3.0},
+ {base:.91,tilt:15,dir:-1,delay:-.8,dur:2.4}
+];
+function starHTML(i){
+  var s=STARS[i%STARS.length];
+  return '<span class="card-star" aria-hidden="true" style="--star-base:'+s.base+
+    ';--star-r:'+s.tilt+';--tw-delay:'+s.delay+'s;--tw-dur:'+s.dur+'s">'+
+    '<span class="star-glow"></span>'+
+    '<svg class="star-main" viewBox="0 0 24 24" aria-hidden="true"><defs>'+
+    '<radialGradient id="starGrad'+i+'" cx="42%" cy="36%" r="78%">'+
+    '<stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#fff7fa"/>'+
+    '<stop offset="82%" stop-color="#ffe9f2"/><stop offset="100%" stop-color="#ffd9e8"/>'+
+    '</radialGradient></defs>'+
+    '<path d="M12 1.8l2.9 6.9 7.4.6-5.6 4.9 1.7 7.2L12 17.7l-6.4 3.7 1.7-7.2-5.6-4.9 7.4-.6z"'+
+    ' fill="url(#starGrad'+i+')" stroke="rgba(255,255,255,.95)" stroke-width=".55" stroke-linejoin="round"/>'+
+    '<path d="M12 5.6l1.75 4.15 4.45.36-3.37 2.95 1.02 4.34L12 15.05l-3.85 2.35 1.02-4.34-3.37-2.95 4.45-.36z"'+
+    ' fill="rgba(255,255,255,.62)"/>'+
+    '<circle cx="12" cy="11.6" r="1.15" fill="#ffffff"/></svg>'+
+    '<i class="star-glint g1"></i><i class="star-glint g2"></i><i class="star-glint g3"></i></span>';
+}
 PROJECTS.forEach(function(p,i){
   var slot=document.createElement('div');slotsBox.appendChild(slot);slotEls.push(slot);
   var b=document.createElement('button');b.type='button';b.className='card';
   b.setAttribute('aria-label',p.title+'，点击查看详情');
   b.innerHTML=
-   '<span class="face back"><span class="bignum">'+('0'+(i+1)).slice(-2)+'</span><span class="backtag">SUN SIHAN</span></span>'+
+   '<span class="face back" aria-hidden="true"></span>'+
    '<span class="face front'+(p.img?' has-photo':'')+'">'+
      '<span class="shot" style="background:'+p.bg+';--pat:'+p.pat+'">'+
        (p.img?'<img class="photo blur-up" src="'+p.img+'" alt="'+p.alt+'" style="object-position:'+p.pos+'" loading="eager" decoding="async">':'')+
-       '<span class="glyph">'+p.glyph+'</span>'+
-       '<span class="row1"><span class="idx">'+('0'+(i+1)).slice(-2)+'</span><span class="tag">'+p.tag+'</span></span>'+
-       '<span class="txt"><span class="desc" style="display:block">'+p.desc+'</span>'+
-       '<span class="more" style="display:block">查看详情'+(p.gal?' · '+galCount(p)+' 图'+(p.gal.vids?' + '+p.gal.vids+' 视频':''):(p.vid?' · 含演示视频':''))+' →</span></span>'+
      '</span>'+
-     '<span class="cap"><span class="brand" style="display:block">'+p.brand+'</span><h3>'+p.title+'</h3></span>'+
-   '</span>';
+     '<span class="cap"><h3>'+p.title+'</h3></span>'+
+   '</span>'+
+   starHTML(i);
   b.addEventListener('click',function(){ if(progress>0.95||mobile) openSheet(i); });
-  b._desc=b.querySelector('.desc');b._more=b.querySelector('.more');
-  b._title=b.querySelector('h3');b._tag=b.querySelector('.tag');b._brand=b.querySelector('.brand');
+  b._title=b.querySelector('h3');
   b._photo=b.querySelector('.photo');
+  b._star=b.querySelector('.card-star');
   cardsBox.appendChild(b);cardEls.push(b);
 });
 
@@ -1617,10 +1724,7 @@ function computeTarget(){
 function render(p,time){
   if(mobile){
     /* Normal-flow grid (CSS): no transforms, cards always tappable. */
-    cardEls.forEach(function(el){
-      el.style.pointerEvents='auto';
-      if(el._more)el._more.style.opacity='1';
-    });
+    cardEls.forEach(function(el){ el.style.pointerEvents='auto'; });
     floatsBox.style.opacity='1';sparkBox.style.opacity='1';crystalCv.style.opacity='1';
     floatsBox.style.visibility=crystalCv.style.visibility='visible';
     return;
@@ -1653,8 +1757,24 @@ function render(p,time){
       ' rotateX('+rotX.toFixed(2)+'deg) rotateY('+rotY.toFixed(2)+'deg) rotateZ('+rotZ.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
     el.style.zIndex=String(100+Math.round(z));
     el.style.pointerEvents=p>0.95?'auto':'none';
-    if(el._desc)el._desc.style.opacity=(t2*0.96).toFixed(2);
-    if(el._more)el._more.style.opacity=(t2*0.95).toFixed(2);
+    /* star -> postcard morph, staggered while the cards rotate
+       and gather; fully reversible with p. The star spins and
+       swells, the postcard unfolds from inside it, then the star
+       shrinks away. Reverse scroll folds it back into the star. */
+    var st=STARS[i%STARS.length];
+    var pop=ease(seg(p,0.02+i*0.012,0.30+i*0.012));
+    var unfold=ease(seg(pop,0.12,1));
+    el.style.setProperty('--card-o',seg(pop,0.26,0.60).toFixed(3));
+    el.style.setProperty('--card-s',lerp(0.20,1,unfold).toFixed(3));
+    el.style.setProperty('--card-r',lerp(st.dir*-26,0,unfold).toFixed(2));
+    el.style.setProperty('--card-ry',lerp(st.dir*-74,0,unfold).toFixed(2));
+    var starO=1-ease(seg(pop,0.44,0.80));
+    var starMorph=pop<0.5?lerp(1,1.16,ease(pop/0.5)):lerp(1.16,0.52,ease((pop-0.5)/0.5));
+    el.style.setProperty('--star-o',starO.toFixed(3));
+    el.style.setProperty('--star-morph',starMorph.toFixed(3));
+    el.style.setProperty('--star-r',(st.tilt+st.dir*205*ease(seg(pop,0,0.88))).toFixed(2));
+    el.style.setProperty('--star-glow',lerp(1,1.32,ease(seg(pop,0.25,0.8))).toFixed(3));
+    if(el._star)el._star.style.visibility=starO<=0.001?'hidden':'visible';
   }
   /* titles on the same timeline */
   var heroOut=ease(seg(p,0.0,0.20));
@@ -2074,7 +2194,7 @@ var I18N={
  gallery:'作品图集',click_enlarge:'点击看大图',enlarge:'放大查看',
  style_videos:'款式视频',style_video:'款式展示视频',lb_label:'图片大图',lb_prev:'上一张',lb_next:'下一张',lb_close:'关闭大图',
  nav_works:'作品',nav_label:'主导航',lang_label:'语言',brandmark_sub:'PORTFOLIO',scroll_tag:'SCROLL',overview_title:'OVERVIEW',exp_en:'EXPERIENCE',brand_countryroad:'Country Road',brand_spyder:'Spyder',brand_hazzys:'Hazzys',brand_lily:'LILY',brand_yaying:'雅莹',brand_langzi:'朗姿',brand_anthropologie:'Anthropologie',brand_brooks:'Brooks Brothers',brand_pinko:'PINKO',brand_yingjia:'赢家',brand_basque:'BASQUE',job1_badge:'CURRENT',job2_badge:'INTERNSHIP',job3_badge:'INTERNSHIP',job4_badge:'FREELANCE',toast_manual:'复制失败，请手动复制：{email}',img_failed:'图片加载失败',video_failed:'视频加载失败',
- dur_fmt:'{m} 分 {s} 秒',nav_hanyi:'Hanyi 绘图',hero_hanyi_btn:'Hanyi 绘图区 →',job4_when:'2016 — 至今',job4_link:'查看 Hanyi 绘图区 →',
+ dur_fmt:'{m} 分 {s} 秒',nav_hanyi:'Hanyi 绘图',hero_hanyi_btn:'Hanyi 绘图区 →',hero_intro_toggle:'展开 / 收起介绍',job4_when:'2016 — 至今',job4_link:'查看 Hanyi 绘图区 →',
 hanyi_title:'Hanyi 绘图',hanyi_en:'ILLUSTRATION',
 hanyi_shape_lab:'形态',shape_cloud:'点云',shape_heart:'爱心',shape_star:'星形',
 cat_fan:'同人插画',cat_oc:'OC原创',cat_comm:'委托/梦图',cat_other:'其他作品',
@@ -2133,7 +2253,7 @@ hanyi_back:'← 回到服装设计师 SUN SIHAN',art_open:'放大查看：{title
  gallery:'作品圖集',click_enlarge:'點擊看大圖',enlarge:'放大查看',
  style_videos:'款式影片',style_video:'款式展示影片',lb_label:'圖片大圖',lb_prev:'上一張',lb_next:'下一張',lb_close:'關閉大圖',
  nav_works:'作品',nav_label:'主導覽',lang_label:'語言',brandmark_sub:'PORTFOLIO',scroll_tag:'SCROLL',overview_title:'OVERVIEW',exp_en:'EXPERIENCE',brand_countryroad:'Country Road',brand_spyder:'Spyder',brand_hazzys:'Hazzys',brand_lily:'LILY',brand_yaying:'雅瑩',brand_langzi:'朗姿',brand_anthropologie:'Anthropologie',brand_brooks:'Brooks Brothers',brand_pinko:'PINKO',brand_yingjia:'贏家',brand_basque:'BASQUE',job1_badge:'CURRENT',job2_badge:'INTERNSHIP',job3_badge:'INTERNSHIP',job4_badge:'FREELANCE',toast_manual:'複製失敗，請手動複製：{email}',img_failed:'圖片載入失敗',video_failed:'影片載入失敗',
- dur_fmt:'{m} 分 {s} 秒',nav_hanyi:'Hanyi 繪圖',hero_hanyi_btn:'Hanyi 繪圖區 →',job4_when:'2016 — 至今',job4_link:'查看 Hanyi 繪圖區 →',
+ dur_fmt:'{m} 分 {s} 秒',nav_hanyi:'Hanyi 繪圖',hero_hanyi_btn:'Hanyi 繪圖區 →',hero_intro_toggle:'展開 / 收起介紹',job4_when:'2016 — 至今',job4_link:'查看 Hanyi 繪圖區 →',
 hanyi_title:'Hanyi 繪圖',hanyi_en:'ILLUSTRATION',
 hanyi_shape_lab:'形態',shape_cloud:'點雲',shape_heart:'愛心',shape_star:'星形',
 cat_fan:'同人插畫',cat_oc:'OC原創',cat_comm:'委託/夢圖',cat_other:'其他作品',
@@ -2192,7 +2312,7 @@ en:{'连衣裙':'Dress','上装外套':'Top & jacket','VICUTU 威可多抖音账
  gallery:'Gallery',click_enlarge:'click to enlarge',enlarge:'Enlarge',
  style_videos:'Style videos',style_video:'Style showcase video',lb_label:'Image viewer',lb_prev:'Previous image',lb_next:'Next image',lb_close:'Close viewer',
  nav_works:'Works',nav_label:'Main navigation',lang_label:'Language',brandmark_sub:'PORTFOLIO',scroll_tag:'↓',overview_title:'OVERVIEW',exp_en:'',brand_countryroad:'Country Road',brand_spyder:'Spyder',brand_hazzys:'Hazzys',brand_lily:'LILY',brand_yaying:'Yaying',brand_langzi:'Langzi',brand_anthropologie:'Anthropologie',brand_brooks:'Brooks Brothers',brand_pinko:'PINKO',brand_yingjia:'Yingjia',brand_basque:'BASQUE',job1_badge:'CURRENT',job2_badge:'INTERNSHIP',job3_badge:'INTERNSHIP',job4_badge:'FREELANCE',toast_manual:'Copy failed — please copy manually: {email}',img_failed:'Image failed to load',video_failed:'Video failed to load',
- dur_fmt:'{m} min {s} sec',nav_hanyi:'Hanyi Art',hero_hanyi_btn:'Hanyi illustration →',job4_when:'2016 — Present',job4_link:'See the Hanyi illustration section →',
+ dur_fmt:'{m} min {s} sec',nav_hanyi:'Hanyi Art',hero_hanyi_btn:'Hanyi illustration →',hero_intro_toggle:'Show / hide introduction',job4_when:'2016 — Present',job4_link:'See the Hanyi illustration section →',
 hanyi_title:'Hanyi Illustration',hanyi_en:'',
 hanyi_shape_lab:'Shape',shape_cloud:'Point cloud',shape_heart:'Heart',shape_star:'Star',
 cat_fan:'Fan art',cat_oc:'Original OC',cat_comm:'Commissions',cat_other:'Other works',
@@ -2251,7 +2371,7 @@ ja:{'连衣裙':'ワンピース','上装外套':'トップス＆ジャケット
  gallery:'作品ギャラリー',click_enlarge:'クリックで拡大',enlarge:'拡大表示',
  style_videos:'スタイル動画',style_video:'スタイル展示動画',lb_label:'画像ビューア',lb_prev:'前の画像',lb_next:'次の画像',lb_close:'ビューアを閉じる',
  nav_works:'作品',nav_label:'メインナビゲーション',lang_label:'言語',brandmark_sub:'PORTFOLIO',scroll_tag:'SCROLL',overview_title:'OVERVIEW',exp_en:'EXPERIENCE',brand_countryroad:'Country Road',brand_spyder:'Spyder',brand_hazzys:'Hazzys',brand_lily:'LILY',brand_yaying:'雅瑩',brand_langzi:'朗姿',brand_anthropologie:'Anthropologie',brand_brooks:'Brooks Brothers',brand_pinko:'PINKO',brand_yingjia:'贏家',brand_basque:'BASQUE',job1_badge:'CURRENT',job2_badge:'INTERNSHIP',job3_badge:'INTERNSHIP',job4_badge:'FREELANCE',toast_manual:'コピーできませんでした。手動でコピーしてください：{email}',img_failed:'画像を読み込めませんでした',video_failed:'動画を読み込めませんでした',
- dur_fmt:'{m}分{s}秒',nav_hanyi:'Hanyi イラスト',hero_hanyi_btn:'Hanyi イラストへ →',job4_when:'2016 — 現在',job4_link:'Hanyi イラストを見る →',
+ dur_fmt:'{m}分{s}秒',nav_hanyi:'Hanyi イラスト',hero_hanyi_btn:'Hanyi イラストへ →',hero_intro_toggle:'紹介を開く / 閉じる',job4_when:'2016 — 現在',job4_link:'Hanyi イラストを見る →',
 hanyi_title:'Hanyi イラスト',hanyi_en:'ILLUSTRATION',
 hanyi_shape_lab:'かたち',shape_cloud:'点群',shape_heart:'ハート',shape_star:'星形',
 cat_fan:'二次創作',cat_oc:'OC・オリジナル',cat_comm:'依頼・夢絵',cat_other:'その他',
@@ -3512,6 +3632,39 @@ if(location.hash==='#hanyi'){
   });
   window.addEventListener('hashchange',function(){openFold(location.hash);});
   openFold(location.hash);
+})();
+</script>
+<script>
+/* Mobile flow grid: each star spins open into its postcard when the
+   cell scrolls into view (desktop uses the scroll morph instead;
+   .star-open has no desktop styles, so this is inert there). */
+(function(){
+  var cards=document.querySelectorAll('#cards .card');
+  if(!cards.length)return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced||!('IntersectionObserver' in window)){
+    cards.forEach(function(c){c.classList.add('star-open');});return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting)return;
+      io.unobserve(en.target);
+      var idx=Array.prototype.indexOf.call(cards,en.target);
+      setTimeout(function(){en.target.classList.add('star-open');},120+(idx%2)*110);
+    });
+  },{threshold:0.3,rootMargin:'0px 0px -6% 0px'});
+  cards.forEach(function(c){io.observe(c);});
+})();
+</script>
+<script>
+/* White star folds / unfolds the hero introduction. */
+(function(){
+  var star=document.getElementById('heroStar'),hero=document.getElementById('hero');
+  if(!star||!hero)return;
+  star.addEventListener('click',function(){
+    var open=hero.classList.toggle('intro-open');
+    star.setAttribute('aria-expanded',open?'true':'false');
+  });
 })();
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d40de583f0d640e28959e54c945203ee"}'></script></body></html>
